@@ -5,7 +5,7 @@ title: 「说点啥」使用文档
 hero:
   name: 说点啥
   text: BiBi Keyboard
-  tagline: 支持 19 个 ASR 供应商，本地离线识别，AI 智能后处理
+  tagline: 支持 20 个 ASR 供应商，本地离线识别，AI 智能后处理
   image:
     src: /icon_new.svg
     alt: 说点啥 Logo
@@ -29,7 +29,7 @@ hero:
 features:
   - icon: 🎤
     title: 多供应商支持
-    details: 支持火山引擎、硅基流动、腾讯云、OpenAI、OpenRouter、MiMo、Cohere、Gemini 等 19 个 ASR 供应商，可随时切换，灵活选择最适合的语音识别服务
+    details: 支持火山引擎、硅基流动、腾讯云、OpenAI、OpenRouter、MiMo、Cohere、Gemini 等 20 个 ASR 供应商，可随时切换，灵活选择最适合的语音识别服务
 
   - icon: 🤖
     title: AI 智能后处理
@@ -37,7 +37,11 @@ features:
 
   - icon: 🌐
     title: 本地离线识别
-    details: 支持 SenseVoice、FunASR Nano、Qwen3-ASR、Parakeet、FireRedASR V2、X-ASR 等本地模型，无需网络即可使用，保护隐私安全
+    details: 支持 SenseVoice、FunASR Nano、Qwen3-ASR、Parakeet、GigaAM、FireRedASR V2、X-ASR 等本地模型，无需网络即可使用，保护隐私安全
+
+  - icon: 🔄
+    title: 翻译
+    details: 识别和润色完成后可直接翻译成目标语言再上屏，支持 Foxlet 离线翻译与微软、腾讯、火山、B站、Google 在线翻译
 
   - icon: 🎯
     title: 悬浮球输入

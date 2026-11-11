@@ -1,6 +1,6 @@
 # Auto-stop on Silence
 
-Auto-stop on silence stops recording automatically after you stop speaking, so you don't need to tap "stop" manually. Detection runs fully offline on your device (based on the Ten VAD model) and never uploads audio for this purpose.
+Auto-stop on silence stops recording automatically after you stop speaking, so you don't need to tap "stop" manually. Detection runs fully offline on your device (based on the Silero model) and never uploads audio for this purpose.
 
 ## Overview
 

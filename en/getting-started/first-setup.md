@@ -20,7 +20,7 @@ On the settings home, the **One-click Setup** row's subtitle shows basic-setup p
 
 ## Choose an ASR Provider
 
-BiBi Keyboard supports 19 ASR providers, including cloud services and local models. For the first setup, these are recommended:
+BiBi Keyboard supports 20 ASR providers, including cloud services and local models. For the first setup, these are recommended:
 
 ### Recommended Options
 

@@ -4,7 +4,7 @@ layout: home
 hero:
   name: BiBi Keyboard
   text: 说点啥
-  tagline: 19 ASR providers, local offline recognition, AI post-processing
+  tagline: 20 ASR providers, local offline recognition, AI post-processing
   actions:
     - theme: brand
       text: Get Started
@@ -25,7 +25,7 @@ hero:
 features:
   - icon: 🎤
     title: Multiple ASR Providers
-    details: Supports 19 ASR providers like Volcengine, SiliconFlow, Tencent Cloud, OpenAI, OpenRouter, MiMo, Cohere, Gemini and more. Switch anytime and choose what works best.
+    details: Supports 20 ASR providers like Volcengine, SiliconFlow, Tencent Cloud, OpenAI, OpenRouter, MiMo, Cohere, Gemini and more. Switch anytime and choose what works best.
 
   - icon: 🤖
     title: AI Post-processing
@@ -33,7 +33,11 @@ features:
 
   - icon: 🌐
     title: Local Offline Recognition
-    details: Local models including SenseVoice, FunASR Nano, Qwen3-ASR, Parakeet, FireRedASR V2, and X-ASR. Works without network and keeps privacy.
+    details: Local models including SenseVoice, FunASR Nano, Qwen3-ASR, Parakeet, GigaAM, FireRedASR V2, and X-ASR. Works without network and keeps privacy.
+
+  - icon: 🔄
+    title: Translation
+    details: Translate the finished transcript into a target language before inserting it, with Foxlet offline translation plus Microsoft, Tencent, Volcengine, Bilibili, and Google online services.
 
   - icon: 🎯
     title: Floating Ball Voice Input

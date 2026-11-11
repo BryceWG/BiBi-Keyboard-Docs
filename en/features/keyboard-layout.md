@@ -74,6 +74,8 @@ When trying it for the first time, change only a few blocks before doing a full 
 | Auto-stop on silence | quickly enable/disable "stop when speech ends" |
 | Keep screen on while recording | toggle "Keep screen on while recording" to prevent the screen from sleeping during recording |
 | Recording mode | quickly switch between press-and-hold and tap-to-toggle recording |
+| Translation toggle | toggle the global translation switch |
+| Convert to Traditional (Pro) | toggle "Convert recognition result to Traditional" |
 | Audio ducking | quickly enable/disable "Audio ducking during recording"; a toast confirms the new state (see [Recording Modes](./recording-modes.md#audio-ducking-during-recording)) |
 | Floating keyboard | toggle the floating keyboard window |
 | Auto enter after input | toggle automatic sending; when on, every recognition (and optional AI post-processing) finishes with an automatic Enter/send action. You can also enable it under `Settings → Input → Input Settings → Input Behavior → Auto enter after input`; to send only one result, leave it off and swipe right on the microphone while recording |
@@ -91,6 +93,23 @@ When trying it for the first time, change only a few blocks before doing a full 
 | Recording | Swipe Left Cancel, Swipe Right Send |
 
 If an action is stateful (e.g. Selection Mode, Auto-stop on silence, or Keep screen on while recording), the icon reflects the current state (highlighted/dimmed or switching to a filled icon).
+
+### One-time keys in the Recording panel
+
+Keys in the Recording panel only appear while recording. Tapping one ends the current recording immediately and processes the result accordingly:
+
+| Key | Effect |
+| --- | ------ |
+| Swipe Left Cancel | cancel this recording |
+| Swipe Right Send | send the result of this recording |
+| Skip polish | submit this result without AI polishing |
+| Polish with prompt | polish with the prompt bound to this key, regardless of the global switch |
+| Translate | submit the translation for this recording |
+| Convert to Traditional (Pro) | output Traditional Chinese using the Pro rule for this recording, regardless of the Pro switch |
+
+::: tip Tip
+These keys are not in the default layout. Add them in the "Recording" panel of the custom keyboard layout; you can add several "Polish with prompt" keys bound to different presets.
+:::
 
 ## IME Switching Tips
 

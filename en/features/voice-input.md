@@ -33,7 +33,7 @@ mindmap
 
 ## Supported ASR Providers
 
-BiBi Keyboard supports **19** ASR providers, grouped into cloud and local:
+BiBi Keyboard supports **20** ASR providers, grouped into cloud and local:
 
 ### Cloud ASR
 
@@ -57,20 +57,21 @@ BiBi Keyboard supports **19** ASR providers, grouped into cloud and local:
 
 | Provider         | Streaming | Duration limit (non-streaming) | Notes                                   |
 | ---------------- | --------- | ------------------------------ | --------------------------------------- |
-| **SenseVoice**   | Pseudo ¹  | 5 min                          | Based on sherpa-onnx; multilingual      |
-| **FunASR Nano**  | ❌        | 5 min                          | Offline recognition with language selection, native ITN, and MLT Nano multilingual variant |
-| **Qwen3-ASR**    | ❌        | 5 min                          | Local 0.6B / 1.7B models, strong Chinese recognition and numeric formatting |
-| **Parakeet**     | ❌        | 5 min                          | Local English / European-language recognition |
-| **FireRedASR V2** | Pseudo ¹ | 5 min                          | Replaces the old TeleSpeech local engine |
+| **SenseVoice**   | Pseudo ¹  | Unlimited ²                    | Based on sherpa-onnx; multilingual      |
+| **FunASR Nano**  | ❌        | Unlimited ²                    | Offline recognition with language selection, native ITN, and MLT Nano multilingual variant |
+| **Qwen3-ASR**    | ❌        | Unlimited ²                    | Local 0.6B / 1.7B models, strong Chinese recognition and numeric formatting |
+| **Parakeet**     | ❌        | Unlimited ²                    | Local English / European-language recognition |
+| **GigaAM**       | ❌        | Unlimited ²                    | Russian-only local model |
+| **FireRedASR V2** | Pseudo ¹ | Unlimited ²                    | Replaces the old TeleSpeech local engine |
 | **X-ASR**        | ✅        | Unlimited ²                    | Local streaming recognition with a Chinese/English 480ms model and optional ITN |
 
 ::: info Notes
 ¹ **Pseudo-streaming**: shows partial results based on VAD segmentation, but it is not true real-time streaming.
 
-² Streaming mode has no duration limit (continuous recognition).
+² Neither streaming nor local non-streaming recognition has a fixed duration limit.
 :::
 
-The "Duration limit (non-streaming)" here is the app's **single-segment recording cap** used to control segmented recording behavior. It does not represent provider billing limits or total free quota. For example: Volcengine often provides ~20 hours of free quota for new users; SiliconFlow provides a built-in free ASR service with no total duration quota. For other providers, check their consoles for quota/billing.
+The "Duration limit (non-streaming)" column is the audio length a single request can handle. It does not represent provider billing limits or total free quota. For example: Volcengine often provides ~20 hours of free quota for new users; SiliconFlow provides a built-in free ASR service with no total duration quota. For other providers, check their consoles for quota/billing.
 
 For provider sign-up, configuration steps and local model downloads, see [First Setup](/en/getting-started/first-setup) and [ASR Providers](/en/getting-started/asr-providers).
 
@@ -118,7 +119,7 @@ For provider sign-up, configuration steps and local model downloads, see [First 
 
 **Cons**:
 
-- ⚠️ duration limit (see tables above)
+- ⚠️ each request has an audio limit; long recordings are segmented automatically (see below)
 - ⚠️ recognition starts only after recording stops
 
 To reduce waiting time on long recordings, **both online and local non-streaming recognition support progressive segmented recognition**: the system detects natural pauses during recording, divides the audio into separate segments, and progressively sends them for recognition in the background. When recording stops, only the trailing segment needs final processing, delivering text much faster.
@@ -138,7 +139,7 @@ For non-streaming engines, if a recording exceeds the app's single-segment limit
 
 ```mermaid
 flowchart TD
-  rec[Non-streaming recording] --> check{Near segment cap?}
+  rec[Non-streaming recording] --> check{Segment can be cut?}
   check -->|yes| split[Cut segment and recognize in background]
   split --> rec
   check -->|no| wait{Recording stopped?}
@@ -149,10 +150,10 @@ flowchart TD
   merge --> out[Insert the full text]
 ```
 
-1. **Auto split**: near the limit, the current segment is cut and a new segment starts
-2. **Background upload**: segments are uploaded/recognized in background while recording continues
+1. **Auto split**: when a sentence pause is detected (or the current segment reaches its cap), the segment is cut
+2. **Background recognition**: cut segments are recognized in background while recording continues
 3. **Seamless UX**: UI stays in recording state without noticeable interruption
-4. **Merge results**: transcripts from segments are concatenated automatically
+4. **Merge results**: transcripts are concatenated in order
 
 
 ## Backup ASR Engine (Parallel Primary/Backup)

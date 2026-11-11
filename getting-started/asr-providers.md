@@ -29,7 +29,7 @@ API Key / Access Token 属于敏感信息，请勿截图公开或分享给他人
 | **StepAudio**                                                                                | 云端 | ❌       | 阶跃星辰在线 ASR，支持中英文与 ITN                 |
 | **Zhipu**<br>智谱 GLM                                                                        | 云端 | ❌       | 低成本、简单接入                                   |
 | **Cohere**                                                                                   | 云端 | ❌       | Cohere Transcribe 文件识别与多语言转写             |
-| **本地模型**（SenseVoice / FunASR Nano / Qwen3-ASR / Parakeet / FireRedASR V2 / X-ASR）      | 本地 | 部分 ✅  | 隐私优先、离线可用                                 |
+| **本地模型**（SenseVoice / FunASR Nano / Qwen3-ASR / Parakeet / GigaAM / FireRedASR V2 / X-ASR） | 本地 | 部分 ✅  | 隐私优先、离线可用                                 |
 
 ## 硅基流动（SiliconFlow）
 
@@ -280,6 +280,7 @@ Cohere Trial API Key 限制为 5 RPM（每分钟请求数）。
 - **FunASR Nano**：非流式；支持语言选择、原生 ITN，并提供 MLT Nano 多语言变体
 - **Qwen3-ASR（推荐）**：非流式；本地 0.6B / 1.7B 模型，中文效果较好
 - **Parakeet**：非流式；V3 适合多种欧洲语言，V2 适合英语
+- **GigaAM**：非流式；俄语专用，含标点
 - **FireRedASR V2**：非流式 / 伪流式；替代旧版 TeleSpeech，支持中英本地识别
 - **X-ASR（推荐）**：本地流式；中英 480ms 模型，支持线程数、模型卸载策略与可选 ITN
 
@@ -327,6 +328,10 @@ Cohere Trial API Key 限制为 5 RPM（每分钟请求数）。
 
 - 0.6B int8（约 806MB）：[sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip)
 - 1.7B int8（约 2.0GB）：[sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip)
+
+#### GigaAM（非流，俄语）
+
+- GigaAM v3 Russian：[sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip)
 
 #### Parakeet（非流）
 

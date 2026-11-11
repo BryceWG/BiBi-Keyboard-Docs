@@ -29,6 +29,7 @@ History details for newer records provide a **stage timeline** that breaks elaps
 - **Speech recognition**: time the ASR engine took to return results
 - **Select prompt**: time spent by the classification model matching a prompt preset when "AI polishing preset selection" is enabled
 - **AI polish**: the LLM polish stage (when enabled and attempted)
+- **Translation**: the translation stage (when translation is enabled)
 - **Post-processing**: local text filtering / regex post-processing
 - **Text delivery**: time committing the result into the input field
 Records created by earlier versions show a note that stage timings were not saved.

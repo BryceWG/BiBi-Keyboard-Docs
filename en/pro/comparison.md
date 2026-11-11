@@ -12,7 +12,7 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 | Category     | Feature                                     | OSS | Pro |
 | ------------ | ------------------------------------------- | --- | --- |
 | **Core**     | Speech recognition (ASR)                    | ✅  | ✅  |
-|              | 19 ASR providers                            | ✅  | ✅  |
+|              | 20 ASR providers                            | ✅  | ✅  |
 |              | Streaming recognition                       | ✅  | ✅  |
 |              | Continuous recording while visible          | ✅  | ✅  |
 |              | Local offline models                        | ✅  | ✅  |
@@ -27,6 +27,7 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 | **Text**     | Trailing punctuation trimming               | ✅  | ✅  |
 |              | Remove trailing punctuation and emoji       | ✅  | ✅  |
 |              | AI editing                                  | ✅  | ✅  |
+|              | Translation (Foxlet offline / online services) | ✅ | ✅ |
 |              | AI post-processing input context            | ❌  | ✅  |
 |              | AI Assistant (voice commands)               | ❌  | ✅  |
 |              | Global undo                                 | ✅  | ✅  |

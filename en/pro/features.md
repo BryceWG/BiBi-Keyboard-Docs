@@ -14,7 +14,7 @@ Pro includes these exclusive features, grouped in four categories that match the
 
 **Text processing**
 
-- **Offline Traditional Chinese conversion**: convert results to Traditional Chinese automatically
+- **Offline Traditional Chinese conversion**: convert results to Traditional Chinese automatically, with a keyboard toggle and a one-time conversion key while recording
 - **Regex post-processing**: apply regex rules for text post-processing
 - **App-specific prompts**: automatically switch AI prompt preset by foreground app
 - **AI Assistant**: trigger voice commands with wake words, preset keywords, and an independent model
@@ -219,6 +219,7 @@ Automatically converts Simplified Chinese transcripts to Traditional Chinese.
 - **Smart conversion**: offline conversion algorithm
 - **Seamless**: runs automatically without hurting recognition speed
 - **Global**: works for all providers and input scenarios
+- **Quick keyboard access**: add the "Convert to Traditional" extension button, or a one-time key in the Recording layout that applies to the current recording only
 
 ### How to use
 
@@ -228,6 +229,8 @@ Automatically converts Simplified Chinese transcripts to Traditional Chinese.
    - **Standard Traditional**
    - **Taiwan usage**
    - **Hong Kong usage**
+4. To switch often, add the "Convert to Traditional" extension button in the custom keyboard layout
+5. You can also add a one-time key to the Recording panel: tapping it while dictating forces conversion for that result, regardless of the master switch
 
 ::: tip Note
 Conversion applies after all other text processing (including AI post-processing), ensuring final output is Traditional Chinese.
