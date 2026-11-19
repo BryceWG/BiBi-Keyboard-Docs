@@ -27,6 +27,8 @@ Download the OSS APK from GitHub Releases:
 2. Find the latest release
 3. Download the OSS APK (package name: `com.brycewg.asrkb`) from the assets list
 
+If GitHub downloads are slow, add a custom mirror prefix in `Settings → Other Settings → GitHub Download Mirrors` for APK and local ASR models files downloaded by the app.
+
 ::: tip About the OSS build
 
 - The OSS build includes all core speech recognition features and fits most users.

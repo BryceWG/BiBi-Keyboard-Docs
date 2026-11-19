@@ -29,7 +29,19 @@ API keys and access tokens are sensitive. Do not share them publicly. If you sus
 | **StepAudio**                                                                              | Cloud | ❌         | StepFun online ASR, Chinese/English and ITN          |
 | **Zhipu GLM**                                                                              | Cloud | ❌         | Simple integration, lower cost                       |
 | **Cohere**                                                                                 | Cloud | ❌         | Cohere Transcribe file-based multilingual ASR        |
+| **DeepSeek**                                                                               | Cloud | ❌         | Non-streaming file recognition |
 | **Local models** (SenseVoice / FunASR Nano / Qwen3-ASR / Parakeet / GigaAM / FireRedASR V2 / X-ASR) | Local | Partial ✅ | Privacy-first, offline usage                         |
+
+## Recommended providers
+
+The provider list in Speech Recognition Settings prioritizes services recommended for the selected **Recommendation language**. It follows the system's preferred language by default, and you can change it at the top of the list.
+
+Recommendations follow these rules:
+
+- **Language-based**: providers suited to the selected **Recommendation language** are shown first. The setting follows the system's preferred language by default, and can be changed at the top of the provider list.
+- **Online and local options**: each language includes both online services and local models, so you can choose based on network access, privacy needs, and device performance.
+- **List**: each language usually has 3–5 recommended providers.
+- **Choice remains open**: recommendations only affect the display order; other providers remain available to configure and use.
 
 ## SiliconFlow
 
@@ -270,6 +282,18 @@ Cohere Trial API Key is limited to 5 RPM (requests per minute).
 The general model offers Chinese, English, Arabic, Japanese, Korean, and several European languages. The Arabic model offers Arabic and English only.
 :::
 
+## DeepSeek ASR
+
+DeepSeek ASR uses non-streaming file recognition: after recording stops, the full audio is uploaded and a transcript is returned.
+
+1. Create an API key on the [DeepSeek platform](https://platform.deepseek.com/api_keys)
+2. Open `Settings → Smart → Speech Recognition Settings` and select **DeepSeek**
+3. Enter the DeepSeek ASR API key and save
+
+::: warning Note
+The DeepSeek ASR key is configured separately from the DeepSeek credential used for AI post-processing.
+:::
+
 ## Local model setup
 
 Local models are ideal for offline usage and privacy. Each model trades off speed, quality, and streaming support.
@@ -289,6 +313,8 @@ Local models are ideal for offline usage and privacy. Each model trades off spee
 1. Select a local provider (e.g. SenseVoice / X-ASR)
 2. In the model manager, choose a variant and download
 3. If notification permission is granted, you can track download/unzip progress in notifications
+
+If GitHub downloads are slow, add your own mirror prefix under `Settings → Other Settings → GitHub Download Mirrors`. The app appends the full GitHub URL when downloading.
 
 If the download is canceled or interrupted, the incomplete download task is cached locally. Downloading the same model again attempts to resume from that point. Partial downloads are kept for up to 7 days with a total cache limit of about 2 GB; older files are removed first. If the source does not support resuming, the app automatically downloads the full file again.
 
