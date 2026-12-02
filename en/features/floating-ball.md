@@ -1,3 +1,7 @@
+---
+description: "Use BiBi Keyboard’s voice recognition from any keyboard with the floating ball: setup, status indicators, how text is inserted, staying alive in the background and permissions"
+---
+
 # Floating Ball
 
 The floating ball lets you trigger BiBi Keyboard's voice recognition even when you are using other keyboards, enabling true cross-app voice input.

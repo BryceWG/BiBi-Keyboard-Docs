@@ -1,3 +1,7 @@
+---
+description: "How voice input works in BiBi Keyboard: cloud and local recognition engines, streaming vs. non-streaming, segmented recording, backup engines and recognition enhancements"
+---
+
 # Voice Input Basics
 
 The core of BiBi Keyboard is high-quality speech recognition. It supports multiple ASR engines and recognition modes, so you can use voice input in any app.
@@ -33,7 +37,7 @@ mindmap
 
 ## Supported ASR Providers
 
-BiBi Keyboard supports **20** ASR providers, grouped into cloud and local:
+BiBi Keyboard supports the ASR providers below, grouped into cloud and local:
 
 ### Cloud ASR
 
@@ -52,6 +56,7 @@ BiBi Keyboard supports **20** ASR providers, grouped into cloud and local:
 | **OpenRouter**                    | ❌        | 20 min                         | Calls compatible ASR / multimodal transcription models through OpenRouter                              |
 | **MiMo (Xiaomi)**                 | ❌        | 20 min                         | MiMo v2.5 ASR / audio-understanding models with language selection and System Prompt                    |
 | **Cohere**                        | ❌        | 12 min                         | Cohere Transcribe file recognition with general and Arabic-focused models                              |
+| **DeepSeek**                      | ❌        | —                              | Non-streaming file recognition with automatic language detection; needs its own DeepSeek ASR API key |
 
 ### Local ASR (Offline)
 

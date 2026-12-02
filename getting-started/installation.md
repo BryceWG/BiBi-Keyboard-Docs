@@ -1,3 +1,7 @@
+---
+description: "下载并安装说点啥输入法：系统要求、GitHub 和 Google Play 等下载渠道、启用输入法、授予权限和检查更新"
+---
+
 # 安装指南
 
 本页介绍如何下载和安装说点啥（BiBi Keyboard）。

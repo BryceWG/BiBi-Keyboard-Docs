@@ -1,3 +1,7 @@
+---
+description: "Gestures on the BiBi Keyboard panel: backspace gestures, global undo, mic button gestures, cursor sliding and floating ball gestures"
+---
+
 # Gestures
 
 BiBi Keyboard provides rich gesture interactions to control input, edit text, and manage content efficiently.

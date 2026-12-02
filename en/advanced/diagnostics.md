@@ -1,3 +1,7 @@
+---
+description: "Use recognition history, API Log and the Recording Test page to troubleshoot provider setup, network requests, local model loading and recording quality"
+---
+
 # History & Diagnostics
 
 This page explains how to use recognition history, API Log, and the Recording Test page to troubleshoot provider setup, network requests, local model loading, and recording quality.

@@ -1,3 +1,7 @@
+---
+description: "Back up and restore all BiBi Keyboard settings with backup files, WebDAV sync and Pro auto backup"
+---
+
 # Backup and Sync
 
 BiBi Keyboard supports full config backup and restore, including file backup, WebDAV sync, and Pro auto backup.

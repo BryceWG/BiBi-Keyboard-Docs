@@ -1,11 +1,13 @@
 ---
 layout: home
-title: 「说点啥」使用文档
+title: 说点啥输入法使用文档
+titleTemplate: 开源安卓 AI 语音输入法
+description: "说点啥输入法（BiBi Keyboard）使用文档：从安装和首次设置，到配置语音识别服务、AI 润色、悬浮球和外部输入法联动"
 
 hero:
   name: 说点啥
   text: BiBi Keyboard
-  tagline: 支持 20 个 ASR 供应商，本地离线识别，AI 智能后处理
+  tagline: 多家云端语音识别与本地离线识别，AI 智能后处理
   image:
     src: /icon_new.svg
     alt: 说点啥 Logo
@@ -29,7 +31,7 @@ hero:
 features:
   - icon: 🎤
     title: 多供应商支持
-    details: 支持火山引擎、硅基流动、腾讯云、OpenAI、OpenRouter、MiMo、Cohere、Gemini 等 20 个 ASR 供应商，可随时切换，灵活选择最适合的语音识别服务
+    details: 支持火山引擎、硅基流动、腾讯云、OpenAI、OpenRouter、MiMo、Cohere、Gemini、DeepSeek 等 ASR 供应商，可随时切换，灵活选择最适合的语音识别服务
 
   - icon: 🤖
     title: AI 智能后处理

@@ -1,10 +1,13 @@
 ---
 layout: home
+title: BiBi Keyboard Docs
+titleTemplate: Open-source AI voice keyboard for Android
+description: "Documentation for BiBi Keyboard, an open-source AI voice keyboard for Android: installation, speech recognition providers, AI post-processing, the floating ball and more"
 
 hero:
   name: BiBi Keyboard
   text: 说点啥
-  tagline: 20 ASR providers, local offline recognition, AI post-processing
+  tagline: Many ASR providers, local offline recognition, AI post-processing
   actions:
     - theme: brand
       text: Get Started
@@ -25,7 +28,7 @@ hero:
 features:
   - icon: 🎤
     title: Multiple ASR Providers
-    details: Supports 20 ASR providers like Volcengine, SiliconFlow, Tencent Cloud, OpenAI, OpenRouter, MiMo, Cohere, Gemini and more. Switch anytime and choose what works best.
+    details: Supports ASR providers like Volcengine, SiliconFlow, Tencent Cloud, OpenAI, OpenRouter, MiMo, Cohere, Gemini, DeepSeek and more. Switch anytime and choose what works best.
 
   - icon: 🤖
     title: AI Post-processing

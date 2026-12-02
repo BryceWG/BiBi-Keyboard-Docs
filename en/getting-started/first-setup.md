@@ -1,3 +1,7 @@
+---
+description: "First-time setup for BiBi Keyboard: pick a speech recognition provider, start free with SiliconFlow, test voice input and adjust the basic settings"
+---
+
 # First Setup
 
 After installing BiBi Keyboard (说点啥), you need to configure an ASR provider before you can start using voice recognition. New users will see a basic onboarding guide and recommended setup options on first launch. This page covers the full setup flow and some common tweaks.
@@ -20,7 +24,7 @@ On the settings home, the **One-click Setup** row's subtitle shows basic-setup p
 
 ## Choose an ASR Provider
 
-BiBi Keyboard supports 20 ASR providers, including cloud services and local models. For the first setup, these are recommended:
+BiBi Keyboard supports many ASR providers, including cloud services and local models. For the first setup, these are recommended:
 
 ### Recommended Options
 

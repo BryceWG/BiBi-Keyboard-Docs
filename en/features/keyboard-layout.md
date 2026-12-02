@@ -1,3 +1,7 @@
+---
+description: "The BiBi Keyboard panel explained: what each button does, the custom layout editor, the AI Edit panel and the number and symbol keyboard"
+---
+
 # Keyboard Layout & Buttons
 
 This page introduces the main keyboard UI, the custom keyboard layout editor, the AI Edit panel, and the number/symbol keyboard.

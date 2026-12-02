@@ -1,3 +1,7 @@
+---
+description: "Sync the clipboard between your phone and computer with BiBi Keyboard as a SyncClipboard client: setup, compatible servers and troubleshooting"
+---
+
 # Clipboard Sync
 
 Clipboard sync is based on the [SyncClipboard](https://github.com/Jeric-X/SyncClipboard) protocol. BiBi Keyboard acts as a SyncClipboard client: it syncs clipboard content by accessing the server's `SyncClipboard.json` (and optionally the `/file/` directory).

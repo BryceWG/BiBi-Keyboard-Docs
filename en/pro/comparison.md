@@ -1,3 +1,7 @@
+---
+description: "Feature and price comparison of BiBi Keyboard’s open-source edition and Pro, to help you decide whether to upgrade"
+---
+
 # OSS vs Pro Comparison
 
 BiBi Keyboard provides two editions: OSS and Pro. This page compares feature differences.
@@ -12,7 +16,7 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 | Category     | Feature                                     | OSS | Pro |
 | ------------ | ------------------------------------------- | --- | --- |
 | **Core**     | Speech recognition (ASR)                    | ✅  | ✅  |
-|              | 20 ASR providers                            | ✅  | ✅  |
+|              | All ASR providers                           | ✅  | ✅  |
 |              | Streaming recognition                       | ✅  | ✅  |
 |              | Continuous recording while visible          | ✅  | ✅  |
 |              | Local offline models                        | ✅  | ✅  |

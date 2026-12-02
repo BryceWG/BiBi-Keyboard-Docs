@@ -1,3 +1,7 @@
+---
+description: "What BiBi Keyboard Pro adds: hotwords, continuous speaking mode, input field context, offline Traditional Chinese conversion, regex post-processing, app-specific prompts, AI assistant and more"
+---
+
 # Pro Features
 
 BiBi Keyboard Pro builds on the OSS version with more advanced capabilities for power users.

@@ -1,3 +1,7 @@
+---
+description: "说点啥作为 SyncClipboard 客户端，在手机和电脑之间同步剪贴板：配置方法、可用的服务端和故障排查"
+---
+
 # 剪贴板同步
 
 剪贴板同步功能基于 [SyncClipboard](https://github.com/Jeric-X/SyncClipboard) 项目协议实现。说点啥作为 SyncClipboard 客户端，通过访问服务端的 `SyncClipboard.json`（以及可选的 `/file/` 目录）来同步剪贴板内容，实现多设备间的剪贴板实时互通。

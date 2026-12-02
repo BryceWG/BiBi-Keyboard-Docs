@@ -1,3 +1,7 @@
+---
+description: "How to buy and activate BiBi Keyboard Pro: Google Play, an activation code from the Telegram group, or WeChat Pay and Alipay from the open-source app"
+---
+
 # Pro Activation
 
 BiBi Keyboard Pro is distributed via **Google Play**. There are three ways to purchase/activate:

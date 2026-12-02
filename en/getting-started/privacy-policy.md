@@ -1,3 +1,7 @@
+---
+description: "BiBi Keyboard privacy policy: audio and text are never uploaded to BiBi’s own servers, anonymous stats are off by default, plus what is stored locally and how third-party services are used"
+---
+
 # Privacy Policy
 
 **Last Updated: 2026-09-11**

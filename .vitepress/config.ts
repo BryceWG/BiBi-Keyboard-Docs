@@ -1,7 +1,116 @@
-import { defineConfig } from 'vitepress'
+import { execSync } from 'node:child_process'
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { defineConfig, type HeadConfig } from 'vitepress'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 
+// The docs are served under the main site at https://bibi.brycewg.com/docs/.
+// The homepage's Vercel project proxies /docs/* to this project, which builds
+// into .vitepress/dist/docs so the files sit at /docs/ here as well.
+const SITE = 'https://bibi.brycewg.com'
+const BASE = '/docs/'
+const DOCS_URL = SITE + BASE
+const OG_IMAGE = SITE + '/images/og-cover.jpg'
+
+// "Last updated" comes from git history. Vercel clones shallowly; if the build
+// could not fetch full history, every page would show the same date, so the
+// feature is switched off rather than show wrong dates.
+const fullHistory = (() => {
+  try {
+    return execSync('git rev-parse --is-shallow-repository').toString().trim() === 'false'
+  } catch {
+    return false
+  }
+})()
+
+// 'features/vad.md' -> 'features/vad', 'en/index.md' -> 'en/'
+const pagePath = (relativePath: string) =>
+  relativePath.replace(/(^|\/)index\.md$/, '$1').replace(/\.md$/, '')
+
+// Source files of a page in both languages (Chinese at the root, English under en/).
+function pair(relativePath: string) {
+  const zh = relativePath.replace(/^en\//, '')
+  return { zh, en: 'en/' + zh }
+}
+
+// First paragraph after the H1, used when a page has no description in its
+// frontmatter (the writing guide asks for a 1-2 sentence intro there).
+function firstParagraph(src: string) {
+  const body = src.replace(/^---\n[\s\S]*?\n---\n/, '')
+  const m = body.match(/^# .*\n+((?:(?![#:|`<!>-]).+\n?)+)/m)
+  if (!m) return undefined
+  return m[1]
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[*`]/g, '')
+    .replace(/\s*\n\s*/g, ' ')
+    .replace(/[：:]$/, '')
+    .trim()
+}
+
 export default withMermaid(defineConfig({
+  base: BASE,
+  outDir: './.vitepress/dist/docs',
+  cleanUrls: true,
+  lastUpdated: fullHistory,
+
+  sitemap: {
+    hostname: DOCS_URL,
+    transformItems: (items) =>
+      items.map((item) => {
+        const en = item.links?.find((l: { lang: string }) => l.lang === 'en-US')
+        return en ? { ...item, links: [...item.links, { lang: 'x-default', url: en.url }] } : item
+      })
+  },
+
+  transformPageData(pageData, { siteConfig }) {
+    if (pageData.frontmatter.description) return
+    const file = join(siteConfig.srcDir, pageData.relativePath)
+    const desc = existsSync(file) ? firstParagraph(readFileSync(file, 'utf8')) : undefined
+    if (desc) {
+      pageData.description = desc
+      pageData.frontmatter.description = desc
+    }
+  },
+
+  transformHead({ pageData, siteData, siteConfig }) {
+    const rel = pageData.relativePath
+    if (!rel || pageData.isNotFound) return []
+    const en = rel.startsWith('en/')
+    const url = DOCS_URL + pagePath(rel)
+    const head: HeadConfig[] = [['link', { rel: 'canonical', href: url }]]
+
+    const { zh: zhFile, en: enFile } = pair(rel)
+    if (existsSync(join(siteConfig.srcDir, zhFile)) && existsSync(join(siteConfig.srcDir, enFile))) {
+      head.push(
+        ['link', { rel: 'alternate', hreflang: 'zh-CN', href: DOCS_URL + pagePath(zhFile) }],
+        ['link', { rel: 'alternate', hreflang: 'en-US', href: DOCS_URL + pagePath(enFile) }],
+        ['link', { rel: 'alternate', hreflang: 'x-default', href: DOCS_URL + pagePath(enFile) }]
+      )
+    }
+
+    const locale = siteData.locales[en ? 'en' : 'root']
+    const siteName = en ? 'BiBi Keyboard' : '说点啥输入法'
+    const title = pageData.frontmatter.layout === 'home'
+      ? pageData.title
+      : `${pageData.title} | ${siteName}`
+    const description = pageData.description || locale?.description || siteData.description
+    head.push(
+      ['meta', { property: 'og:type', content: pageData.frontmatter.layout === 'home' ? 'website' : 'article' }],
+      ['meta', { property: 'og:site_name', content: siteName }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { property: 'og:image', content: OG_IMAGE }],
+      ['meta', { property: 'og:image:width', content: '1200' }],
+      ['meta', { property: 'og:image:height', content: '630' }],
+      ['meta', { property: 'og:locale', content: en ? 'en_US' : 'zh_CN' }],
+      ['meta', { property: 'og:locale:alternate', content: en ? 'zh_CN' : 'en_US' }],
+      ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+      ['meta', { name: 'twitter:image', content: OG_IMAGE }]
+    )
+    return head
+  },
+
   vite: {
     server: {
       host: '127.0.0.1',
@@ -21,8 +130,11 @@ export default withMermaid(defineConfig({
     }
   },
 
+  // Icons come from the main site (these paths are not prefixed with /docs/).
   head: [
-    ['link', { rel: 'icon', href: '/favicon.ico', sizes: 'any' }]
+    ['link', { rel: 'icon', href: '/favicon.ico', sizes: '32x32' }],
+    ['link', { rel: 'icon', href: '/images/favicon.svg', type: 'image/svg+xml' }],
+    ['link', { rel: 'apple-touch-icon', href: '/images/logo.svg' }]
   ],
 
   themeConfig: {
@@ -41,15 +153,16 @@ export default withMermaid(defineConfig({
     root: {
       label: '简体中文',
       lang: 'zh-CN',
-      title: '说点啥',
-      description: 'AI 驱动的语音输入键盘',
+      title: '说点啥输入法',
+      description: '说点啥输入法（BiBi Keyboard）使用文档：安装与首次设置、语音识别服务配置、AI 润色、悬浮球和常见问题',
       themeConfig: {
+        siteTitle: '说点啥',
         nav: [
           { text: '首页', link: '/' },
           { text: '文档', link: '/getting-started/installation' },
           { text: 'Pro 版', link: '/pro/features' },
-          { text: '更新日志', link: 'https://bibi.brycewg.com/changelog.html' },
-          { text: '官方网站', link: 'https://bibi.brycewg.com' }
+          { text: '更新日志', link: 'https://bibi.brycewg.com/changelog.html', target: '_self' },
+          { text: '官方网站', link: 'https://bibi.brycewg.com/', target: '_self' }
         ],
 
         sidebar: [
@@ -127,7 +240,7 @@ export default withMermaid(defineConfig({
         },
 
         editLink: {
-          pattern: 'https://github.com/BryceWG/BiBi-Keyboard/edit/main/docs/:path',
+          pattern: 'https://github.com/BryceWG/BiBi-Keyboard-Docs/edit/master/:path',
           text: '在 GitHub 上编辑此页'
         }
       }
@@ -137,14 +250,15 @@ export default withMermaid(defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'BiBi Keyboard',
-      description: 'AI-powered voice input keyboard',
+      description: 'BiBi Keyboard documentation: installation, setting up speech recognition providers, AI post-processing, the floating ball and troubleshooting',
       themeConfig: {
+        siteTitle: 'BiBi Keyboard',
         nav: [
           { text: 'Home', link: '/en/' },
           { text: 'Docs', link: '/en/getting-started/installation' },
           { text: 'Pro', link: '/en/pro/features' },
-          { text: 'Changelog', link: 'https://bibi.brycewg.com/changelog.html' },
-          { text: 'Official Website', link: 'https://bibi.brycewg.com' }
+          { text: 'Changelog', link: 'https://bibi.brycewg.com/en/changelog.html', target: '_self' },
+          { text: 'Official Website', link: 'https://bibi.brycewg.com/en/', target: '_self' }
         ],
 
         sidebar: [
@@ -222,7 +336,7 @@ export default withMermaid(defineConfig({
         },
 
         editLink: {
-          pattern: 'https://github.com/BryceWG/BiBi-Keyboard/edit/main/docs/:path',
+          pattern: 'https://github.com/BryceWG/BiBi-Keyboard-Docs/edit/master/:path',
           text: 'Edit this page on GitHub'
         }
       }

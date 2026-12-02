@@ -1,3 +1,7 @@
+---
+description: "Polish transcripts with an LLM, removing filler words and fixing typos and punctuation; covers quick setup, prompt presets, streaming preview, model choice and troubleshooting"
+---
+
 # AI Post-processing
 
 AI post-processing uses a Large Language Model (LLM) to refine ASR transcripts. Typical improvements include removing filler words, fixing typos, adjusting punctuation, and polishing tone, making voice typing smoother and more natural.

@@ -1,3 +1,7 @@
+---
+description: "Fixes for common BiBi Keyboard problems: failed recognition, exporting diagnostic logs, slow first run of local models, the floating ball disappearing, AIDL 403 errors and more"
+---
+
 # FAQ
 
 This page collects common BiBi Keyboard issues and practical troubleshooting steps.

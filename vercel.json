@@ -1,0 +1,26 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "git fetch --unshallow --quiet https://github.com/BryceWG/BiBi-Keyboard-Docs.git master || true; npm run docs:build",
+  "outputDirectory": ".vitepress/dist",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/(.*)index\\.html",
+      "has": [{ "type": "host", "value": "bibidocs.brycewg.com" }],
+      "destination": "https://bibi.brycewg.com/docs/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)\\.html",
+      "has": [{ "type": "host", "value": "bibidocs.brycewg.com" }],
+      "destination": "https://bibi.brycewg.com/docs/$1",
+      "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "bibidocs.brycewg.com" }],
+      "destination": "https://bibi.brycewg.com/docs/$1",
+      "permanent": true
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+---
+description: "How to download and install BiBi Keyboard on Android: system requirements, GitHub and Google Play downloads, enabling the keyboard, permissions and updates"
+---
+
 # Installation
 
 This page explains how to download and install BiBi Keyboard (说点啥).

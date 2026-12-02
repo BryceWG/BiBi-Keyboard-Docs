@@ -1,3 +1,7 @@
+---
+description: "IME Bridge is an LSPosed/LSPatch module for BiBi Keyboard that lets the floating ball insert text through third-party keyboards and adds hold-to-record inside compatible IMEs"
+---
+
 # IME Bridge Module
 
 IME Bridge is a standalone LSPosed/LSPatch extension for BiBi Keyboard. It lets the floating ball preview and insert recognition text through the current third-party keyboard, and can optionally add hold-to-record at the bottom of a compatible IME.

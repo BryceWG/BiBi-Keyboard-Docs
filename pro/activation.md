@@ -1,3 +1,7 @@
+---
+description: "购买和激活说点啥 Pro 版：Google Play 购买、Telegram 群组激活码，或在开源版里用微信、支付宝购买激活码"
+---
+
 # Pro 版激活指南
 
 说点啥 Pro 版通过 **Google Play 商店** 分发，支持三种付费/激活方式：

@@ -1,3 +1,7 @@
+---
+description: "Let Fcitx5, Trime, Foxy and other keyboards use BiBi Keyboard’s speech recognition: setup steps for users and integration notes for developers"
+---
+
 # External IME Linking (AIDL)
 
 BiBi Keyboard (asr-keyboard) provides a standard AIDL service that lets other IMEs use its speech recognition. Four IMEs are currently supported:

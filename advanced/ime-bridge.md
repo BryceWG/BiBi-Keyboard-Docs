@@ -1,3 +1,7 @@
+---
+description: "IME Bridge 是说点啥的 LSPosed / LSPatch 扩展模块，让悬浮球通过第三方输入法直接回填识别文字，也能在兼容输入法里长按录音"
+---
+
 # IME Bridge 模块
 
 IME Bridge 是说点啥的独立 LSPosed / LSPatch 扩展模块。它让悬浮球通过当前第三方输入法直接预览和回填识别文字，也可在兼容输入法底部直接长按录音。

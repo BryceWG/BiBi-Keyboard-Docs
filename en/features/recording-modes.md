@@ -1,3 +1,7 @@
+---
+description: "BiBi Keyboard’s two recording modes, hold-to-talk and tap-to-toggle, and how to combine them with auto-stop and other features"
+---
+
 # Recording Modes
 
 BiBi Keyboard provides two microphone trigger modes, plus optional auto-stop behavior for different workflows.

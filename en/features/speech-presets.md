@@ -1,3 +1,7 @@
+---
+description: "Speech presets replace a spoken trigger phrase with preset text; covers creating presets, matching rules and practical examples"
+---
+
 # Speech Presets
 
 Speech presets let you create shortcut replacement rules for commonly used phrases. When the ASR result matches a trigger phrase, it is automatically replaced with your preset content, greatly improving repeated input efficiency.

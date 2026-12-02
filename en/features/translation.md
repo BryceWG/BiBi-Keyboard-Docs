@@ -1,3 +1,7 @@
+---
+description: "Translate the transcript into another language before it is inserted, with Foxlet offline translation or online services; covers setup, options and keyboard shortcuts"
+---
+
 # Translation
 
 After recognition (and optional AI polishing) finishes, BiBi Keyboard can translate the final text into a target language before inserting it — useful for cross-language input.

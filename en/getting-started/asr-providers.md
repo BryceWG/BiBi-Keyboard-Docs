@@ -1,3 +1,7 @@
+---
+description: "How to sign up, get API keys and configure each speech recognition provider in BiBi Keyboard, including Volcengine, SiliconFlow, Qwen, OpenAI, Soniox, DeepSeek and local models"
+---
+
 # ASR Provider Setup
 
 This page covers how to register, obtain credentials, and configure ASR providers in BiBi Keyboard (说点啥).
