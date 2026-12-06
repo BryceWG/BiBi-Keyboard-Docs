@@ -64,7 +64,7 @@ Steps:
 
 1. In OSS, open `Settings → About → Learn about Pro`
 2. Save the Alipay/WeChat QR code
-3. Pay and email the author with order screenshot to get an activation link/code
+3. After paying, send a screenshot of the order to the [Pro purchase email address](mailto:bibi-pro@brycewg.com) shown on the purchase page to get an activation link or code
 
 ## FAQ
 

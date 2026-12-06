@@ -105,7 +105,7 @@ API Key / Access Token 属于敏感信息，请勿截图公开或分享给他人
 
 ## ElevenLabs
 
-ElevenLabs 的 `scribe_v1` 仅支持非流式，`scribe_v2` 仅支持流式。
+ElevenLabs 使用 `scribe_v3` 进行非流式识别，使用 `scribe_v3_live` 进行流式识别。
 
 ### 获取 API Key
 
@@ -116,7 +116,9 @@ ElevenLabs 的 `scribe_v1` 仅支持非流式，`scribe_v2` 仅支持流式。
 ![创建 Key](/images/getting-started/asr-providers/elevenlabs-create-key.png)
 ![开启 Speech to Text 权限](/images/getting-started/asr-providers/elevenlabs-stt-permission.png)
 
-## OpenAI（兼容接口）
+<a id="openai-兼容接口"></a>
+
+## OpenAI（兼容接口） {#openai-compatible-endpoints}
 
 OpenAI 供应商支持使用 OpenAI 格式的 ASR 端点（也可填写兼容 OpenAI Audio Transcriptions、Chat Completions 或 Realtime 的第三方端点）。
 
@@ -151,7 +153,9 @@ OpenRouter 供应商用于通过 OpenRouter 调用兼容的 ASR / 多模态转�
    - `模型`（例如 `qwen/qwen3-asr-flash-2026-02-10`）
 4. 保存后可先到 `设置 → 输入 → 录音测试` 验证是否可用
 
-## 阿里千问（Alibaba Qianwen，原 DashScope）
+<a id="阿里云百炼-dashscope-qwen"></a>
+
+## 阿里千问（Alibaba Qianwen，原 DashScope） {#alibaba-qwen}
 
 识别精度不错、性价比高；支持非流式，流式部分支持。应用内该供应商名称已由「DashScope（阿里云百炼）」更名为**阿里千问（Alibaba Qianwen）**，提供中国大陆、国际与自定义三种选择。
 
@@ -170,7 +174,7 @@ OpenRouter 供应商用于通过 OpenRouter 调用兼容的 ASR / 多模态转�
    - 流式：`Qwen-Audio-3.0-ASR-Flash-Streaming`（默认）、`Qwen-Audio-3.1-ASR-Flash-Streaming`、`Qwen-Audio-3.1-ASR-Flash-Message`、`Fun-ASR-Realtime`、`Qwen3-ASR-Flash-Realtime`
    - 非流式：`Qwen-Audio-3.0-ASR-Flash`（默认）、`Qwen-Audio-3.1-ASR-Flash`、`Fun-ASR-Flash`、`Qwen3-ASR-Flash`、`Qwen3.8-Omni-Flash`、`Qwen3.5-Omni-Flash`、`Qwen3.5-Omni-Plus`
 
-## 腾讯云 ASR（Tencent Cloud ASR）
+## 腾讯云 ASR（Tencent Cloud ASR） {#tencent-cloud-asr}
 
 腾讯云语音识别支持**实时流式识别**与**录音文件识别（极速版）**两条路径，通过「识别引擎」切换：前者边说边出字，后者在录音结束后一次性上传识别。
 
@@ -212,11 +216,13 @@ Gemini 适合小用量体验，通常以文件识别为主。
   - **识别语言**：自动、简体普通话、繁体粤语、美式英语、日语、韩语，或填写自定义 BCP-47 代码
   - **Smart 转录**：开启后移除语气词、纠正口误并重排格式（可能改变逐字内容）；关闭则逐字转录，保留语气词、重复和口误
 
-## MiMo（小米）
+## MiMo（小米） {#mimo-xiaomi}
 
 MiMo 供应商支持 `mimo-v2.5-asr` 与 `mimo-v2.5` 音频理解模型，适合希望尝试小米 MiMo 转写效果的用户。
 
-1. 准备 MiMo API Key
+1. 准备 MiMo API Key（两种方案按需选择）：
+   - Token Plan：套餐在 [MiMo 套餐管理](https://platform.xiaomimimo.com/console/plan-manage) 开通，Key 在 [API Key 管理](https://platform.xiaomimimo.com/console/api-keys) 创建
+   - 按量付费：在 [API Key 管理](https://platform.xiaomimimo.com/console/api-keys) 创建 Key，并确认账户已充值
 2. 在 `设置 → 智能 → 语音识别设置` 中选择 **MiMo**
 3. 选择请求端点：
    - Token Plan（中国大陆 / 新加坡 / 欧洲）
@@ -246,11 +252,11 @@ Soniox 支持流式与非流式；流式稳定性较好。
 - **默认**：平衡延迟与准确率
 - **高精度**：更敏感的端点检测，适合对准确率更敏感的场景
 
-## StepAudio
+## StepAudio {#stepaudio}
 
 StepAudio 是阶跃星辰提供的在线 ASR 服务，目前在说点啥中以非流式方式使用。
 
-1. 进入阶跃星辰开放平台并创建 API Key：[StepFun 控制台](https://platform.stepfun.com/)
+1. 打开 [StepFun 控制台](https://platform.stepfun.com/)，按控制台入口进入 API Key 页面，创建并复制 Key
 2. 在 `设置 → 智能 → 语音识别设置` 中选择 **StepAudio**
 3. 选择请求端点：
    - 按量付费
@@ -259,14 +265,14 @@ StepAudio 是阶跃星辰提供的在线 ASR 服务，目前在说点啥中以�
 4. 填入当前端点对应的 `StepFun API Key`。不同端点预设会分别保存 Key，切换端点后请重新确认
 5. 选择模型（`stepaudio-2.5-asr`、`stepaudio-3-asr-max` 或自定义模型 ID）、识别语言（中文 / 英文 / 自动）并按需开启 ITN
 
-## 智谱 GLM
+## 智谱 GLM {#zhipu-glm}
 
 智谱 GLM 供应商简单易用、价格较低，通常为非流式。
 
 1. 进入控制台获取 API Key：[智谱 BigModel 控制台](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)
 2. 将 Key 填入说点啥对应的智谱配置项
 
-## Cohere
+## Cohere {#cohere}
 
 Cohere Transcribe 在说点啥中以非流式文件识别方式使用。
 
@@ -286,7 +292,7 @@ Cohere Trial API Key 限制为 5 RPM（每分钟请求数）。
 通用模型支持中文、英语、阿拉伯语、日语、韩语及多种欧洲语言；阿拉伯语模型仅提供阿拉伯语和英语选项。
 :::
 
-## DeepSeek ASR
+## DeepSeek ASR {#deepseek-asr}
 
 DeepSeek ASR 使用非流式文件识别：录音结束后上传完整音频并返回转写结果。该配置只需要 DeepSeek ASR API Key，不提供模型或识别语言选项；识别语言由服务自动判断。
 
@@ -298,7 +304,9 @@ DeepSeek ASR 使用非流式文件识别：录音结束后上传完整音频并�
 DeepSeek ASR 的 API Key 与 AI 后处理使用的 DeepSeek 凭证分别配置。
 :::
 
-## 本地模型配置指南
+<a id="本地模型配置指南"></a>
+
+## 本地模型配置指南 {#local-model-setup}
 
 本地模型适合隐私优先与离线使用。不同模型在速度、效果、是否流式上各有取舍。
 
@@ -312,7 +320,7 @@ DeepSeek ASR 的 API Key 与 AI 后处理使用的 DeepSeek 凭证分别配置�
 - **FireRedASR V2**：非流式 / 伪流式；替代旧版 TeleSpeech，支持中英本地识别
 - **X-ASR（推荐）**：本地流式；中英 480ms 模型，支持线程数、模型卸载策略与可选 ITN
 
-### 在应用内下载（推荐）
+### 在应用内下载（推荐） {#download-in-app}
 
 1. 选择本地模型供应商（如 SenseVoice / X-ASR）
 2. 在模型管理页选择版本并点击下载
@@ -336,38 +344,54 @@ DeepSeek ASR 的 API Key 与 AI 后处理使用的 DeepSeek 凭证分别配置�
 以下为 `BiBi-Keyboard` 模型 ZIP 直链；如遇到 404/下载慢，请前往 [模型库（Releases: models）](https://github.com/BryceWG/BiBi-Keyboard/releases/tag/models) 或使用 GitHub 镜像站下载。
 :::
 
-#### SenseVoice（非流）
+#### SenseVoice（非流） {#sensevoice}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - small-int8（约 153MB）：[sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.zip)
 - small-fp32（约 980MB）：[sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.zip)
 
-#### X-ASR（流式）
+#### X-ASR（流式） {#x-asr}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - 中英 480ms（约 530MB）：[sherpa-onnx-streaming-x-asr-480ms-zh-en.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-streaming-x-asr-480ms-zh-en.zip)
 
-#### FireRedASR V2（非流 / 伪流）
+#### FireRedASR V2（非流 / 伪流） {#fireredasr}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - Zh + En CTC int8（约 740MB）：[sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25.zip)
 
-#### FunASR Nano（非流）
+#### FunASR Nano（非流） {#funasr-nano}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - int8（约 690MB）：[sherpa-onnx-funasr-nano-int8-2025-12-30.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-funasr-nano-int8-2025-12-30.zip)
 - MLT Nano int8（约 690MB）：[sherpa-onnx-funasr-mlt-nano-int8-2026-03-21.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-funasr-mlt-nano-int8-2026-03-21.zip)
 
-#### Qwen3-ASR（非流）
+#### Qwen3-ASR（非流） {#qwen3-asr}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - 0.6B int8（约 806MB）：[sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip)
 - 1.7B int8（约 2.0GB）：[sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip)
 
-#### GigaAM（非流，俄语）
+#### GigaAM（非流，俄语） {#gigaam}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - GigaAM v3 Russian：[sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip)
 
-#### Parakeet（非流）
+#### Parakeet（非流） {#parakeet}
+
+应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - 0.6B V3 int8（约 456MB）：[sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.zip)
 - 0.6B V2 int8（约 451MB）：[sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.zip)
 
-#### 通用标点模型（可选）
+<a id="通用标点模型-可选"></a>
+
+#### 通用标点模型（可选） {#punctuation}
 
 - int8（约 59MB）：[sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12-int8.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12-int8.zip)

@@ -64,7 +64,7 @@ Pro 版的 Package ID 为 `com.brycewg.asrkb.pro`，可以与开源版（`com.br
 
 1. 在开源版应用中打开 `设置 → 关于 → 了解 Pro`
 2. 保存支付宝/微信付款码
-3. 完成支付后通过邮件发送订单截图给作者，获得激活码激活链接
+3. 完成支付后，将订单截图发到购买页显示的 [Pro 购买邮箱](mailto:bibi-pro@brycewg.com)，获取激活链接或激活码
 
 ## 常见问题
 

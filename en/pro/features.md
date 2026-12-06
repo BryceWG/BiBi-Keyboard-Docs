@@ -146,7 +146,7 @@ Convenience:
 | GLM ASR      | ✅      | 100                                                    |
 | MiMo         | ✅      | supports context injection                             |
 | Tencent Cloud ASR | ✅ | 1000  |
-| ElevenLabs   | ❌      | -                                                      |
+| ElevenLabs   | ✅      | Streaming and file transcription. Keyword prompts incur an extra charge |
 | Qwen3-ASR    | ✅      | suggested limit: 100                                   |
 | FunASR Nano  | ✅      | suggested limit: 100                                   |
 | Other local models | ❌/depends on engine | depends on engine capability            |

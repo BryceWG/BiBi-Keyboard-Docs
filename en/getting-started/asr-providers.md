@@ -105,7 +105,7 @@ If you enabled both streaming and audio-file recognition when creating the app, 
 
 ## ElevenLabs
 
-ElevenLabs `scribe_v1` is non-streaming only; `scribe_v2` is streaming only.
+ElevenLabs uses `scribe_v3` for file transcription and `scribe_v3_live` for streaming.
 
 ### Get an API key
 
@@ -116,7 +116,7 @@ ElevenLabs `scribe_v1` is non-streaming only; `scribe_v2` is streaming only.
 ![Create ElevenLabs key](/images/getting-started/asr-providers/elevenlabs-create-key.png)
 ![Enable Speech to Text permission](/images/getting-started/asr-providers/elevenlabs-stt-permission.png)
 
-## OpenAI (compatible endpoints)
+## OpenAI (compatible endpoints) {#openai-compatible-endpoints}
 
 The OpenAI provider supports OpenAI-format transcription endpoints, plus compatible third-party Audio Transcriptions, Chat Completions, or Realtime endpoints.
 
@@ -151,7 +151,9 @@ OpenRouter lets BiBi Keyboard call compatible ASR / multimodal transcription mod
    - `Model` (for example `qwen/qwen3-asr-flash-2026-02-10`)
 4. Save, then use `Settings → Input → Recording Test` to verify the setup
 
-## Alibaba Qianwen (formerly DashScope)
+<a id="alibaba-qianwen-formerly-dashscope"></a>
+
+## Alibaba Qianwen (formerly DashScope) {#alibaba-qwen}
 
 Alibaba Qianwen offers good accuracy and cost efficiency, with partial streaming support. In the app, this provider was renamed from "DashScope" to **Alibaba Qianwen**, and you can now choose between Mainland China, International, and a custom endpoint.
 
@@ -170,7 +172,7 @@ Alibaba Qianwen offers good accuracy and cost efficiency, with partial streaming
    - Streaming: `Qwen-Audio-3.0-ASR-Flash-Streaming` (default), `Qwen-Audio-3.1-ASR-Flash-Streaming`, `Qwen-Audio-3.1-ASR-Flash-Message`, `Fun-ASR-Realtime`, or `Qwen3-ASR-Flash-Realtime`
    - Non-streaming: `Qwen-Audio-3.0-ASR-Flash` (default), `Qwen-Audio-3.1-ASR-Flash`, `Fun-ASR-Flash`, `Qwen3-ASR-Flash`, `Qwen3.8-Omni-Flash`, `Qwen3.5-Omni-Flash`, or `Qwen3.5-Omni-Plus`
 
-## Tencent Cloud ASR
+## Tencent Cloud ASR {#tencent-cloud-asr}
 
 Tencent Cloud Speech Recognition supports **real-time streaming** and **file-based recognition (Flash)**, selectable through **Recognition engine**: streaming shows results as you speak, while the file path uploads the recording once you stop. 
 
@@ -212,11 +214,13 @@ Gemini is commonly used for file-based recognition and small usage.
   - **Recognition language**: Automatic, Mandarin Chinese, Traditional Cantonese, US English, Japanese, Korean, or a custom BCP-47 code
   - **Smart transcription**: when enabled, removes fillers, resolves speech corrections, and restructures formatting (may change the verbatim content); when disabled, keeps verbatim transcription including fillers, repetitions, and false starts
 
-## MiMo (Xiaomi)
+## MiMo (Xiaomi) {#mimo-xiaomi}
 
 MiMo supports `mimo-v2.5-asr` and `mimo-v2.5` audio-understanding models.
 
-1. Prepare a MiMo API key
+1. Prepare a MiMo API key for the plan you use:
+   - Token Plan: manage the plan at [MiMo plan management](https://platform.xiaomimimo.com/console/plan-manage) and create the key at [API key management](https://platform.xiaomimimo.com/console/api-keys)
+   - Pay-as-you-go: create the key at [API key management](https://platform.xiaomimimo.com/console/api-keys) and make sure the account is topped up
 2. In `Settings → Smart → Speech Recognition Settings`, select **MiMo**
 3. Choose an endpoint preset:
    - Token Plan (Mainland China / Singapore / Europe)
@@ -246,11 +250,11 @@ In Soniox settings, choose the endpoint detection behavior under "Recognition mo
 - **Default**: balances latency and accuracy
 - **High accuracy**: more sensitive endpoint detection, best for accuracy-sensitive scenarios
 
-## StepAudio
+## StepAudio {#stepaudio}
 
 StepAudio is StepFun's online ASR service. In BiBi Keyboard it is currently used in non-streaming mode.
 
-1. Create an API key in the StepFun console: https://platform.stepfun.com/
+1. Open the [StepFun console](https://platform.stepfun.com/), go to its API key page, and create a key
 2. In `Settings → Smart → Speech Recognition Settings`, select **StepAudio**
 3. Choose an endpoint preset:
    - Pay-as-you-go
@@ -259,14 +263,14 @@ StepAudio is StepFun's online ASR service. In BiBi Keyboard it is currently used
 4. Paste the `StepFun API Key` for the current endpoint. API keys are stored separately per endpoint preset, so re-check it after switching endpoints
 5. Choose the model (`stepaudio-2.5-asr`, `stepaudio-3-asr-max`, or a custom model ID), language (Chinese / English / Auto), and enable ITN if needed
 
-## Zhipu GLM
+## Zhipu GLM {#zhipu-glm}
 
 Zhipu GLM is simple to integrate and usually used as non-streaming.
 
 1. Get an API key: https://bigmodel.cn/usercenter/proj-mgmt/apikeys
 2. Paste it into the Zhipu section in BiBi Keyboard
 
-## Cohere
+## Cohere {#cohere}
 
 Cohere Transcribe is used as a non-streaming file recognizer in BiBi Keyboard.
 
@@ -286,7 +290,7 @@ Cohere Trial API Key is limited to 5 RPM (requests per minute).
 The general model offers Chinese, English, Arabic, Japanese, Korean, and several European languages. The Arabic model offers Arabic and English only.
 :::
 
-## DeepSeek ASR
+## DeepSeek ASR {#deepseek-asr}
 
 DeepSeek ASR uses non-streaming file recognition: after recording stops, the full audio is uploaded and a transcript is returned.
 
@@ -298,7 +302,7 @@ DeepSeek ASR uses non-streaming file recognition: after recording stops, the ful
 The DeepSeek ASR key is configured separately from the DeepSeek credential used for AI post-processing.
 :::
 
-## Local model setup
+## Local model setup {#local-model-setup}
 
 Local models are ideal for offline usage and privacy. Each model trades off speed, quality, and streaming support.
 
@@ -312,7 +316,7 @@ Local models are ideal for offline usage and privacy. Each model trades off spee
 - **FireRedASR V2**: non-streaming / pseudo-streaming; replaces the old TeleSpeech local engine
 - **X-ASR（recommended）**: local streaming; Chinese/English 480ms model with thread count, unload policy, and optional ITN
 
-### Download in-app (recommended)
+### Download in-app (recommended) {#download-in-app}
 
 1. Select a local provider (e.g. SenseVoice / X-ASR)
 2. In the model manager, choose a variant and download
@@ -338,38 +342,52 @@ The links below point to `BiBi-Keyboard` model ZIPs. If you see 404 or slow down
 - https://github.com/BryceWG/BiBi-Keyboard/releases/tag/models
   :::
 
-#### SenseVoice (non-streaming)
+#### SenseVoice (non-streaming) {#sensevoice}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - small-int8 (~153MB): [sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.zip)
 - small-fp32 (~980MB): [sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-sense-voice-zh-en-ja-ko-yue-2024-07-17.zip)
 
-#### X-ASR (streaming)
+#### X-ASR (streaming) {#x-asr}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - Chinese/English 480ms (~530MB): [sherpa-onnx-streaming-x-asr-480ms-zh-en.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-streaming-x-asr-480ms-zh-en.zip)
 
-#### FireRedASR V2 (non-streaming / pseudo-streaming)
+#### FireRedASR V2 (non-streaming / pseudo-streaming) {#fireredasr}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - Zh + En CTC int8 (~740MB): [sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-fire-red-asr2-ctc-zh_en-int8-2026-02-25.zip)
 
-#### FunASR Nano (non-streaming)
+#### FunASR Nano (non-streaming) {#funasr-nano}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - int8 (~690MB): [sherpa-onnx-funasr-nano-int8-2025-12-30.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-funasr-nano-int8-2025-12-30.zip)
 - MLT Nano int8 (~690MB): [sherpa-onnx-funasr-mlt-nano-int8-2026-03-21.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-funasr-mlt-nano-int8-2026-03-21.zip)
 
-#### Qwen3-ASR (non-streaming)
+#### Qwen3-ASR (non-streaming) {#qwen3-asr}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - 0.6B int8 (~806MB): [sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip)
 - 1.7B int8 (~2.0GB): [sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip)
 
-#### GigaAM (non-streaming, Russian)
+#### GigaAM (non-streaming, Russian) {#gigaam}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - GigaAM v3 Russian: [sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip)
 
-#### Parakeet (non-streaming)
+#### Parakeet (non-streaming) {#parakeet}
+
+In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - 0.6B V3 int8 (~456MB): [sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8.zip)
 - 0.6B V2 int8 (~451MB): [sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.zip)
 
-#### Universal punctuation model (optional)
+#### Universal punctuation model (optional) {#punctuation}
 
 - int8 (~59MB): [sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12-int8.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-punct-ct-transformer-zh-en-vocab272727-2024-04-12-int8.zip)

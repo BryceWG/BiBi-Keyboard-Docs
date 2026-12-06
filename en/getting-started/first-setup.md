@@ -143,6 +143,12 @@ When "Stop when speech ends" is selected, the app stops recording automatically 
    - **Large**
 3. Adjust bottom padding if needed
 
+### Change the app icon
+
+1. Open `Settings → Input → UI Settings`. In the open-source edition, find the icon settings under “App UI.” In Pro, open “Theme mode (Pro)” under “App UI” and look below “Appearance.”
+2. Under “App icon style,” pick Classic or a Chinese zodiac design.
+3. Under “App icon background,” pick a color or select “System.” This setting is independent of the icon style.
+
 ## Troubleshooting
 
 ### No recognition / failed recognition

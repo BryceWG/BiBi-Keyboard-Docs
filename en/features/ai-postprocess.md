@@ -169,19 +169,23 @@ Path: `Settings → Intelligence → AI Feature Settings → AI polishing preset
    - Built-in special candidate "**Skip Polish**": when the recognized text is already accurate, natural, and ready to use, the system skips polishing and inserts the original text directly, saving time and tokens
 3. **Select Model**:
    - Defaults to "Follow default polishing model"
-   - Can be pointed to a fast, lightweight classification model (from any configured LLM vendor, or the dedicated TypeSafe Jev decision classifier), separating routing decisions from the heavy polishing model
+   - To configure preset selection separately, choose a lightweight model you already set up or select “Decision Models”
 
-### TypeSafe Jev Decision Classifier
+### Use Decision Models {#typesafe-jev-decision-classifier}
 
-Jev (model `jev-latest`) is a decision-only classification model: it is used **only** for preset matching in "Automatic polishing preset selection" and **cannot** be used for conversation or text polishing. It fits the "lightweight model routes, heavy model polishes" setup by separating preset classification from polishing cost.
+Decision Models use the transcript and the candidates’ Skill descriptions to pick a preset. Your configured polishing model then applies it.
 
-1. In "AI polishing preset selection → Select Model", choose **TypeSafe Jev decision classifier**
-2. In the "Jev classifier credentials" section, pick a **TypeSafe channel**:
-   - **TypeSafe**: the official Jev channel; enter a TypeSafe API key
-   - **OpenRouter**: call Jev through OpenRouter; enter an OpenRouter API key
-   - **Cloudflare**: call Jev through the Cloudflare channel; enter a Cloudflare API key and Cloudflare account ID
-   - **Custom (TypeSafe-compatible)**: enter a TypeSafe-compatible endpoint and model ID
-3. Save and verify the behavior via "Effect preview" in "AI Polishing Preset Selection → Effect preview"
+1. Open `Settings → Intelligence → AI Feature Settings → AI Model` and choose “Decision Models” under “LLM Provider.”
+2. Choose a “Request channel” and enter its settings using the table below. Then switch the LLM provider back to the one you use for polishing.
+3. Under “AI polishing preset selection → Selection model,” choose “Decision Models.” Open “Effect preview” and try a few recent transcripts to check which preset each one selects.
+
+| Request channel | Settings |
+| --- | --- |
+| TypeSafe, OpenRouter | Enter the channel’s API key to select presets with Jev |
+| Cloudflare | Enter the API key and Cloudflare account ID |
+| Gemini, Liquid, Baseten | Enter the channel’s API key, then pick a preset model or enter a custom model ID under “Select Model” |
+| Custom | Enter the TypeSafe-compatible endpoint, model ID, and API key |
+
 
 ### Preset Skill Descriptions
 
@@ -202,7 +206,7 @@ After configuring candidate presets and a selector model, tap "Effect preview":
 1. The preview page loads recent recognition history
 2. Select a few past transcripts and tap "Start classification"
 3. Review the matched preset (or skip polish determination), routing latency in milliseconds, and status for each record, allowing you to fine-tune Skills and candidates before using them daily
-4. When the selector model is TypeSafe Jev, each result also shows a match confidence percentage, so you can judge how reliable the classification is
+4. If the selected channel returns a confidence score, the preview shows it as a percentage
 
 ### History Integration
 

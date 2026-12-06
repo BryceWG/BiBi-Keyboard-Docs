@@ -35,7 +35,7 @@ BiBi Keyboard records basic diagnostic information to help troubleshoot crashes,
 
 1. Open `Settings → About`
 2. Find the diagnostic log entry
-3. Export logs and attach them when reporting an issue
+3. Export the logs. Tap “Contact the Author” to copy the email address, then attach the logs when reporting the issue
 
 ## Local models are slow on first recognition
 
@@ -58,4 +58,4 @@ A 403 usually means the linking switch in BiBi Keyboard is off: open `Settings �
 
 ## Floating ball disappears often
 
-Some systems reclaim background or accessibility services aggressively. First enable foreground keep-alive under `Settings → Other Settings` and request battery whitelist. If your device still kills it, consider Shizuku / Root enhanced keep-alive.
+Under `Settings → System → Other Settings → Keep-alive`, enable foreground keep-alive and request a battery optimization exemption. If the floating ball still disappears frequently, consider [enhanced keep-alive](/en/features/floating-ball#keep-alive).
