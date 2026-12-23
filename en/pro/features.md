@@ -14,13 +14,13 @@ Pro includes these exclusive features, grouped in four categories that match the
 
 - **Hotwords management**: provider-aware hotword adaptation (inject into engine, post-recognition similar-word replacement, polish prompt injection) to improve recognition for proper nouns
 - **Continuous speaking mode**: auto start/stop recording for hands-free multi-segment dictation
-- **Input field context**: AI post-processing and preset auto-selection can reference nearby text around the cursor for better continuity and context-aware routing
+- **Input field context**: AI post-processing and preset auto-selection can reference text near the cursor captured at recording start from the main keyboard, linked IMEs, and floating-ball recordings for better continuity and context-aware routing
 
 **Text processing**
 
 - **Offline Traditional Chinese conversion**: convert results to Traditional Chinese automatically, with a keyboard toggle and a one-time conversion key while recording
 - **Regex post-processing**: apply regex rules for text post-processing
-- **App-specific prompts**: automatically switch AI prompt preset by foreground app
+- **App-specific prompts**: automatically switch AI prompt preset by foreground app, with batch app management
 - **AI Assistant**: trigger voice commands with wake words, preset keywords, and an independent model
 
 **Personalization**
@@ -85,6 +85,8 @@ How to use:
 7. Review trigger frequency/hit stats on the management page and refine your list
 
 > Avoid too many hotwords. Per-provider limits apply and excessive lists may hurt performance.
+>
+> Engine injection supports Gemini Transcribe (streaming and non-streaming), StepAudio streaming, and Tencent Cloud hotword tables, among others; see the in-app explanation for the exact current support list.
 
 ### Group management
 
@@ -101,7 +103,7 @@ When enabled, Pro compares a committed voice result with your subsequent correct
 1. Open `Settings → Smart → ASR Settings → Result Optimization (Pro)`
 2. Enable `Learn hotwords from corrections`
 3. Optionally enable `Use an LLM to analyze corrections`; this requires a working LLM configuration and supports assigning an independent model specifically for correction analysis instead of following the default polishing model
-4. Dictate through modified Fcitx5 / Trime, the latest IME Bridge, or an accessibility-assisted floating ball, then correct a recognition mistake
+4. Dictate through linked modified Fcitx5 / Trime / CyIME, or the floating ball inserted through Accessibility or the latest IME Bridge, then correct a recognition mistake
 5. Return to “Learned hotwords awaiting confirmation” to approve or remove candidates
 
 By default, a new candidate waits for manual confirmation; learning the same correction again confirms it automatically. If both `Automatically adopt learning results` and `Use an LLM to analyze corrections` are enabled, an LLM-approved candidate can be added after the first correction. Candidates found by local rules still require a second occurrence or manual confirmation.
@@ -139,10 +141,10 @@ Convenience:
 | Volcengine   | ✅      | 100 tokens (bidirectional streaming) / 5000            |
 | Alibaba Qianwen (DashScope) | ✅      | 10000 tokens                                           |
 | Soniox       | ✅      | 8000 tokens                                            |
-| SiliconFlow  | ✅      | almost unlimited (SenseVoice/TeleSpeech not supported) |
-| StepAudio    | ✅      | hotword array only; no extra context injection         |
+| SiliconFlow  | ✅      | depends on model (Qwen3-Omni and similar Chat Completions models support hotwords/context) |
+| StepAudio    | ✅      | non-streaming and streaming models support hotword arrays; no extra context injection |
 | OpenAI       | ✅      | depends on model                                       |
-| Gemini       | ✅      | almost unlimited                                       |
+| Gemini       | ✅      | Gemini Transcribe, up to 1000 |
 | GLM ASR      | ✅      | 100                                                    |
 | MiMo         | ✅      | supports context injection                             |
 | Tencent Cloud ASR | ✅ | 1000  |
@@ -196,23 +198,27 @@ The floating ball also supports continuous speaking mode, which is useful for di
 
 ## Input Field Context <Badge type="warning" text="Pro" />
 
-When using AI post-processing from the main keyboard, Pro can send text around the cursor as reference to the LLM. This helps the model understand continuity, terminology, and tone. With the `IME Hook module` enabled, floating-ball recordings can use the current input-field context too. See [IME Bridge Module](/en/advanced/ime-bridge#pro-input-field-context) for setup and privacy boundaries.
+Pro can capture text near the cursor at recording start as reference for automatic preset selection and final AI polish, helping the model keep continuity, terminology, and tone consistent. It supports:
+
+- Main keyboard recording
+- Linked modified Fcitx5 / Trime and similar IMEs (limited context via AIDL)
+- Floating-ball recording, whether inserted through Accessibility or IME Bridge
+
+With the **IME Hook module** enabled, the floating ball can obtain context through IME Bridge; without it, Accessibility-based floating-ball recording still captures context when recording starts. See [IME Bridge Module](/en/advanced/ime-bridge#pro-input-field-context) for setup and privacy boundaries.
 
 ### How to use
 
 1. Open `Settings → Smart → AI Feature Settings`
 2. Enable `Use input field context (Pro)`
-3. Dictate from the main keyboard with AI post-processing enabled. To use it from the floating ball, also enable `Settings → Input → More Input Methods → Advanced → IME Hook module`
+3. Record normally with AI post-processing enabled from the desired entry point; for the floating ball, make sure Accessibility or the IME Hook module is enabled
 
 ::: warning Privacy
-This sends nearby input-field text to the selected LLM provider as reference. Enable it only when you trust that provider and the current content is appropriate to send.
+This sends nearby input-field text to the selected LLM provider as reference. Password, email, URL, phone, and other sensitive fields are skipped. Enable it only when you trust that provider and the current content is appropriate to send.
 :::
 
 ### Scope
 
-Input field context applies to AI post-processing after main-keyboard dictation and to floating-ball dictation when IME Bridge is enabled. MiMo multimodal ASR can also use Pro context information to improve proper nouns and scene-specific terms.
-
-Additionally, when "AI polishing preset selection" is enabled, the classification model references this input context as well, matching the best prompt preset according to the current conversation or document surroundings.
+Beyond AI post-processing on the entry points above, MiMo multimodal ASR can also use Pro context information to improve proper nouns and domain terms. In addition, when "AI polishing preset selection" is enabled, the classification model references the same input context to choose the most suitable prompt preset.
 
 ## Offline Traditional Chinese Conversion <Badge type="warning" text="Pro" />
 
@@ -278,7 +284,8 @@ Assign different AI post-processing prompt presets per app. Example: use "Genera
 1. Open `Settings → Smart → AI Feature Settings`
 2. Tap "App-specific Prompt (Pro)"
 3. Enable "App-specific Prompt"
-4. Tap "Add app" and select a prompt preset for that app
+4. Tap **Manage apps** to open the multi-select app list, batch select apps to add or remove, and save
+5. Pick a prompt preset for each configured app in the list; unconfigured apps keep using the global prompt
 
 ::: warning Notes
 This requires enabling BiBi Keyboard’s accessibility service to detect the foreground app. It does not read your chat content or screen text.
@@ -349,7 +356,7 @@ Swipe up from the space key to enter the mode. It is also available from the AI 
 
 ## WebDAV Auto Backup <Badge type="warning" text="Pro" />
 
-Automatically backs up all settings to WebDAV storage for multi-device sync. Enable it under `Settings → System → Backup and Sync → Auto Backup (Pro)`; the backup interval is an interval value plus a unit (hours/days), minimum 6 hours. The page shows the next scheduled backup time and the last backup status.
+Automatically backs up all settings to WebDAV storage for multi-device sync. Enable it under `Settings → System → Backup and Sync → Auto Backup (Pro)`; the backup interval is an interval value plus a unit (hours/days), minimum 6 hours. The page shows the next scheduled backup time and the last backup status. Auto backup shares the same configuration and encryption password as manual WebDAV upload.
 
 See [Backup and Sync](/en/advanced/backup-restore) for configuration details and troubleshooting.
 

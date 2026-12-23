@@ -161,6 +161,7 @@ export default withMermaid(defineConfig({
           { text: '首页', link: '/' },
           { text: '文档', link: '/getting-started/installation' },
           { text: 'Pro 版', link: '/pro/features' },
+          { text: '插件市场', link: 'https://bibi.brycewg.com/plugins/', target: '_self' },
           { text: '更新日志', link: 'https://bibi.brycewg.com/changelog.html', target: '_self' },
           { text: '官方网站', link: 'https://bibi.brycewg.com/', target: '_self' }
         ],
@@ -181,6 +182,7 @@ export default withMermaid(defineConfig({
             collapsed: false,
             items: [
               { text: '语音输入基础', link: '/features/voice-input' },
+              { text: '插件与插件市场', link: '/features/plugins' },
               { text: '键盘布局与按钮', link: '/features/keyboard-layout' },
               { text: '悬浮球功能', link: '/features/floating-ball' },
               { text: 'AI 后处理', link: '/features/ai-postprocess' },
@@ -195,11 +197,12 @@ export default withMermaid(defineConfig({
             text: '高级功能',
             collapsed: false,
             items: [
-              { text: '外部输入法联动（AIDL）', link: '/advanced/aidl-integration' },
+              { text: '外部调用与联动', link: '/advanced/aidl-integration' },
               { text: 'IME Bridge 模块', link: '/advanced/ime-bridge' },
               { text: '剪贴板同步', link: '/advanced/clipboard-sync' },
               { text: '识别历史与诊断', link: '/advanced/diagnostics' },
-              { text: '配置备份', link: '/advanced/backup-restore' }
+              { text: '配置备份', link: '/advanced/backup-restore' },
+              { text: '编写语音识别插件', link: '/advanced/plugin-development' }
             ]
           },
           {
@@ -257,6 +260,7 @@ export default withMermaid(defineConfig({
           { text: 'Home', link: '/en/' },
           { text: 'Docs', link: '/en/getting-started/installation' },
           { text: 'Pro', link: '/en/pro/features' },
+          { text: 'Plugins', link: 'https://bibi.brycewg.com/en/plugins/', target: '_self' },
           { text: 'Changelog', link: 'https://bibi.brycewg.com/en/changelog.html', target: '_self' },
           { text: 'Official Website', link: 'https://bibi.brycewg.com/en/', target: '_self' }
         ],
@@ -277,6 +281,7 @@ export default withMermaid(defineConfig({
             collapsed: false,
             items: [
               { text: 'Voice Input Basics', link: '/en/features/voice-input' },
+              { text: 'Plugins & Plugin Market', link: '/en/features/plugins' },
               { text: 'Keyboard Layout & Buttons', link: '/en/features/keyboard-layout' },
               { text: 'Floating Ball', link: '/en/features/floating-ball' },
               { text: 'AI Post-processing', link: '/en/features/ai-postprocess' },
@@ -291,11 +296,12 @@ export default withMermaid(defineConfig({
             text: 'Advanced',
             collapsed: false,
             items: [
-              { text: 'External IME Linking (AIDL)', link: '/en/advanced/aidl-integration' },
+              { text: 'External Integrations', link: '/en/advanced/aidl-integration' },
               { text: 'IME Bridge Module', link: '/en/advanced/ime-bridge' },
               { text: 'Clipboard Sync', link: '/en/advanced/clipboard-sync' },
               { text: 'History & Diagnostics', link: '/en/advanced/diagnostics' },
-              { text: 'Backup and Sync', link: '/en/advanced/backup-restore' }
+              { text: 'Backup and Sync', link: '/en/advanced/backup-restore' },
+              { text: 'Plugin Development', link: '/en/advanced/plugin-development' }
             ]
           },
           {

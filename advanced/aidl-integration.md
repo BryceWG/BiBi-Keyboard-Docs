@@ -1,10 +1,16 @@
 ---
-description: "让小企鹅（Fcitx5）、同文（Trime）、Foxy 等输入法调用说点啥的语音识别：用户设置步骤和开发者接入说明"
+description: "让其他输入法和应用调用说点啥的语音识别：小企鹅（Fcitx5）、同文（Trime）、Foxy 外部输入法联动，以及系统 SpeechRecognizer 与 RecognizerIntent 语音识别接口"
 ---
 
-# 外部输入法联动（AIDL）
+# 外部调用与联动
 
-说点啥（asr-keyboard）提供标准 AIDL 服务，允许其他输入法调用说点啥的语音识别能力。目前支持四类输入法：
+除了直接使用说点啥键盘和悬浮球，其他输入法或普通应用也可以通过两种方式调用说点啥的语音识别能力：一类是面向第三方输入法的**外部输入法联动（AIDL / 插件协议）**，另一类是面向任意应用的 **Android 原生系统语音识别接口（`SpeechRecognizer` 与 `RecognizerIntent`）**。
+
+所有外部调用都会沿用说点啥当前配置的语音识别供应商、备用引擎和 AI 后处理设置，调用方无法覆盖应用内配置。
+
+## 外部输入法联动
+
+说点啥提供标准 AIDL 服务及兼容插件协议，允许第三方输入法直接调用说点啥进行语音输入。目前支持四类输入法：
 
 | 输入法 | 联动协议 | 说明 |
 | ------ | -------- | ---- |
@@ -12,10 +18,6 @@ description: "让小企鹅（Fcitx5）、同文（Trime）、Foxy 等输入法�
 | [修改版同文输入法（Trime）](https://github.com/BryceWG/trime-bibi-keyboard) | 说点啥联动协议 | 语音键 / 工具栏麦克风 |
 | [fxliang 版小企鹅输入法（Fcitx5）](https://github.com/fxliang/fcitx5-android) | fxliang 语音插件协议 | 由输入法侧录音，说点啥负责识别 |
 | Foxy 输入法 | fxliang 语音插件协议 | 通过语音输入插件选择说点啥 |
-
-服务端为手写 Binder 协议，但与 AIDL 生成的代理完全兼容；客户端可直接使用 `.aidl` 生成的 Stub/Proxy，也可以像修改版小企鹅/同文一样用 `transact` 纯 Binder 调用。
-
-## 用户使用指南
 
 ```mermaid
 sequenceDiagram
@@ -32,12 +34,10 @@ sequenceDiagram
   Ime->>User: 上屏
 ```
 
-供应商跟随说点啥当前设置，不会被输入法传入的供应商覆盖。
+所有输入法联动方式都只需要开启同一个前置开关，无需悬浮球或无障碍服务：
 
-所有联动方式都依赖同一个前置开关（唯一前置条件，无需悬浮球或无障碍）：
-
-1. 下载并安装说点啥最新版（开源版或 Pro 版均可，优先调用 Pro 版）
-2. 在说点啥中启用外部联动功能：`设置 → 输入 → 输入设置 → 音频与联动 → 允许外部输入法联动（AIDL）`
+1. 安装最新版说点啥（开源版或 Pro 版均可；同时安装时会优先调用 Pro 版）
+2. 打开 `设置 → 输入 → 输入设置 → 音频与联动`，启用「允许外部输入法联动（AIDL）」
 
 ### 修改版小企鹅（Fcitx5）
 
@@ -71,7 +71,7 @@ sequenceDiagram
 - **Pro 从纠正中学习热词**：当 Pro 开启此功能时，修改版输入法会在语音上屏后短暂观察用户修正，并回报同一输入框中的最终改动。密码、邮箱、网址、电话输入框不会参与。
 
 ::: tip 与悬浮球输入法桥接的区别
-AIDL 联动适合修改版小企鹅/同文等输入法主动调用说点啥识别能力；IME Bridge 则通过 LSPosed / LSPatch 让说点啥悬浮球把结果交给当前第三方输入法写入。两者可以服务不同场景，普通用户通常只需按所用输入法选择其中一种。详见 [IME Bridge 模块](/advanced/ime-bridge)。
+外部输入法联动适合修改版小企鹅、同文等输入法主动调用说点啥识别能力；IME Bridge 则通过 LSPosed / LSPatch 让说点啥悬浮球把结果交给当前第三方输入法写入。两者适用于不同习惯，普通用户按自己使用的输入法选择其一即可，详见 [IME Bridge 模块](/advanced/ime-bridge)。
 
 ```mermaid
 flowchart TD
@@ -79,13 +79,37 @@ flowchart TD
   who -->|说点啥悬浮球写入当前键盘| bridge{能安装 IME Bridge?}
   bridge -->|是| useBridge[用 Bridge 由当前输入法插入]
   bridge -->|否| a11y[用无障碍写入]
-  who -->|输入法自己的语音键| aidl{输入法已集成 AIDL?}
-  aidl -->|是| useAidl[用 AIDL 回调给输入法上屏]
+  who -->|输入法自己的语音键| aidl{输入法已集成联动?}
+  aidl -->|是| useAidl[用外部联动回调给输入法上屏]
   aidl -->|否| other[改用悬浮球或说点啥键盘]
 ```
 :::
 
-## 开发者指南
+## 系统语音识别接口 {#系统语音识别接口}
+
+说点啥同时实现了 Android 原生的 `SpeechRecognizer`（`RecognitionService`）与 `RecognizerIntent` 两套系统语音识别接口。它们面向所有支持系统语音识别的普通应用，不需要绑定第三方输入法，也不需要开启「允许外部输入法联动（AIDL）」开关。
+
+### 系统默认语音识别服务（SpeechRecognizer）
+
+在系统设置中将说点啥设为默认语音识别服务后，支持 Android 原生 `SpeechRecognizer` 接口的应用（例如语音搜索、笔记或效率工具）就可以直接调用说点啥进行后台录音与识别，并在使用流式引擎时接收实时预览文本。
+
+1. 打开手机系统设置中的「默认应用 → 数字助理应用 / 语音输入」（不同手机系统路径略有差异），将语音识别服务切换为「说点啥」
+2. 确保说点啥以及发起调用的应用都已授予麦克风权限
+3. 在目标应用中点击语音按钮即可直接调用说点啥完成识别
+
+### 前台语音识别弹窗（RecognizerIntent） {#recognizerintent}
+
+当其他应用通过系统标准 `RecognizerIntent`（`ACTION_RECOGNIZE_SPEECH`）发起语音输入时，系统会弹出候选列表或直接拉起说点啥的前台录音界面。
+
+1. 在目标应用中发起系统语音识别，如系统弹出选择框则选择「说点啥」
+2. 说点啥打开前台录音与实时预览窗口，开始录音
+3. 说完后点击「完成」或等待自动判停，最终识别结果会直接返回给调用应用；点击取消或返回键则会中止本次识别
+
+通过这两类系统接口完成的识别同样会记录到[识别历史](/advanced/diagnostics)中，便于事后查看结果与耗时。
+
+## 开发者指南（外部输入法 AIDL）
+
+说点啥对外提供手写 Binder 服务，与标准 AIDL 生成的 Stub/Proxy 完全兼容。第三方输入法既可以直接引入 `.aidl` 文件调用，也可以像修改版小企鹅和同文一样通过纯 Binder `transact` 调用。
 
 ### 包名优先级
 
@@ -254,21 +278,10 @@ fun onAmplitude(sessionId: Int, amplitude: Float)
 
 ### 供应商与流式决策
 
-外部调用完全跟随说点啥当前设置（忽略 SpeechConfig）：
+外部调用完全跟随说点啥应用内当前选中的供应商、模型与流式开关设置（会忽略 `SpeechConfig` 中传入的参数）：
 
-**云端供应商**：
-
-- **Volc**：`prefs.volcStreamingEnabled` 决定是否走 `VolcStreamAsrEngine`
-- **DashScope**：`prefs.dashStreamingEnabled`
-- **Soniox**：`prefs.sonioxStreamingEnabled`
-- **ElevenLabs**：`prefs.elevenStreamingEnabled`
-- **OpenAI**：跟随应用内 OpenAI 渠道的流式识别（Realtime）开关，对所有调用来源生效
-- **Gemini / SiliconFlow / 智谱 GLM / OpenRouter / 小米 MiMo / StepAudio / Cohere**：固定非流式文件引擎
-
-**本地供应商**：
-
-- **X-ASR**：固定流式
-- **SenseVoice / FunASR Nano / Qwen3-ASR / Parakeet / FireRedASR V2**：固定非流式文件引擎（伪流式仅用于说点啥自身 UI，不暴露给外部）
+- **在线供应商与插件**：由所选供应商/插件及其当前模型配置决定走流式还是非流式；支持实时流式的渠道（如火山引擎、阿里千问、腾讯云流式类别、Soniox、ElevenLabs、OpenAI Realtime、Gemini Transcribe Live、StepAudio 流式模型等）会在对应流式选项开启时启用流式回调。
+- **本地供应商**：X-ASR 为原生流式；其余本地离线模型（如 SenseVoice、FunASR Nano、Qwen3-ASR、Parakeet、FireRedASR V2、Cohere 等）在外部调用中统一以非流式文件方式识别（伪流式仅用于说点啥自身界面）。
 
 ### 结果过滤
 

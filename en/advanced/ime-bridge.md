@@ -129,7 +129,7 @@ Reopen the target keyboard after changing these values. Some LSPosed/LSPatch env
 
 ## Pro: Input-field context <Badge type="warning" text="Pro" />
 
-When Pro's AI post-processing “Input-field context” option is enabled, the floating ball can use IME Bridge to obtain text near the cursor so the LLM can better understand continuity, terminology, and tone.
+When Pro's AI post-processing “Input-field context” option is enabled, the floating ball can use IME Bridge to obtain text near the cursor so the LLM can better understand continuity, terminology, and tone; floating-ball insertion through Accessibility supports the same context assistance.
 
 - Requested only when both input-field context and AI post-processing are enabled
 - Used only as reference, not as the transcript being processed
@@ -142,7 +142,7 @@ See [Pro Features](/en/pro/features#input-field-context) for details.
 
 The latest IME Bridge can report manual corrections after a voice result is committed so Pro can learn hotword candidates. Each voice session stays bound to the editor where recording began; switching apps or input fields settles the old observation instead of treating edits elsewhere as a correction.
 
-1. Enable `Learn hotwords from corrections` under `Pro Settings → ASR Settings → Result Optimization (Pro)`
+1. Enable `Learn hotwords from corrections` under `Settings → Smart → ASR Settings → Result Optimization (Pro)`
 2. Enable IME Bridge text insertion or in-IME recording as described on this page
 3. Correct a recognition mistake directly after the voice result is committed
 4. Review it under “Learned hotwords awaiting confirmation”

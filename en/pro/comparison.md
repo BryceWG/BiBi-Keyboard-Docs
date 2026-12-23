@@ -21,16 +21,20 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 |              | Continuous recording while visible          | ✅  | ✅  |
 |              | Local offline models                        | ✅  | ✅  |
 |              | X-ASR local streaming                       | ✅  | ✅  |
+|              | Speaker extraction (isolate target speaker) | ✅  | ✅  |
+|              | System speech recognition service           | ✅  | ✅  |
 |              | AI post-processing (LLM)                    | ✅  | ✅  |
 |              | Auto-stop on silence                        | ✅  | ✅  |
 | **Input**    | Press-and-hold / Tap-to-toggle              | ✅  | ✅  |
 |              | Volume key recording                        | ✅  | ✅  |
 |              | Floating ball voice input                   | ✅  | ✅  |
-|              | External AIDL linking                       | ✅  | ✅  |
+|              | Custom floating ball gestures and menu      | ✅  | ✅  |
+|              | Floating ball AI editing                    | ✅  | ✅  |
+|              | External IME linking (AIDL)                 | ✅  | ✅  |
 |              | Continuous speaking mode (VAD auto)         | ❌  | ✅  |
 | **Text**     | Trailing punctuation trimming               | ✅  | ✅  |
 |              | Remove trailing punctuation and emoji       | ✅  | ✅  |
-|              | AI editing                                  | ✅  | ✅  |
+|              | AI editing (including native mode)          | ✅  | ✅  |
 |              | Translation (Foxlet offline / online services) | ✅ | ✅ |
 |              | AI post-processing input context            | ❌  | ✅  |
 |              | AI Assistant (voice commands)               | ❌  | ✅  |
@@ -48,7 +52,7 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 |              | System bar color sync                       | ✅  | ✅  |
 |              | Omni-direction cursor sliding               | ❌  | ✅  |
 |              | AMOLED / Monet / Key color                  | ❌  | ✅  |
-| **Data**     | Import/export settings                      | ✅  | ✅  |
+| **Data**     | Selective config export and password encryption | ✅ | ✅ |
 |              | Export logs                                 | ✅  | ✅  |
 |              | WebDAV auto backup                          | ❌  | ✅  |
 | **Other**    | Clipboard sync                              | ✅  | ✅  |
@@ -57,8 +61,7 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 |              | Fully open-source code                      | ✅  | ❌  |
 
 ::: info Pro hotwords support details
-Pro hotwords cover multiple online ASR providers and selected local engines such as Qwen3-ASR and FunASR Nano.
-Post-recognition similar-word replacement supports all models.
+Pro hotwords cover multiple online ASR providers (including Gemini Transcribe, StepAudio streaming, and Tencent Cloud hotword tables) as well as selected local engines such as Qwen3-ASR and FunASR Nano. Post-recognition similar-word replacement works with all models.
 :::
 
 ## Pricing

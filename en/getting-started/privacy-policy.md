@@ -4,7 +4,7 @@ description: "BiBi Keyboard privacy policy: audio and text are never uploaded to
 
 # Privacy Policy
 
-**Last Updated: 2026-09-11**
+**Last Updated: 2026-12-23**
 
 ## Introduction
 
@@ -61,7 +61,8 @@ The app updates an anonymous consent record with:
 
 ## Data Stored Locally on Your Device
 
-- App settings (including API keys)
+- App settings (including API keys and installed plugin configurations)
+- Voiceprint recording sample and speaker extraction model (stored only on this device to isolate the target speaker)
 - Recognition history (optional)
 - Usage statistics (optional)
 - Speech presets
@@ -73,15 +74,20 @@ The app updates an anonymous consent record with:
 
 When cloud features are used, data is sent directly to providers you configure, such as:
 
-- ASR providers (e.g., Volcengine, OpenAI, Gemini, Soniox, DashScope)
+- ASR providers (e.g., Volcengine, OpenAI, Gemini, Soniox, Alibaba Qianwen, and online plugins you install)
 - LLM post-processing providers (OpenAI-compatible APIs you configure)
+
+If you opt into the following features, BiBi Keyboard sends relevant text from the current input field directly to the provider you configured:
+
+- Use **AI editing**, the text to be edited is sent along with your voice command to that provider.
+- When **Input field context (Pro)** is enabled, a short snippet around the cursor at recording start is sent with the transcript to your LLM provider for polishing. Password, email, URL, phone, and other sensitive fields are never read.
 
 Each provider has its own privacy policy and data handling terms.
 
 ## Other Optional Cloud Features
 
-- Clipboard sync: only when enabled and configured by you
-- WebDAV backup: only when enabled and configured by you
+- **Clipboard sync**: active only when enabled and configured by you.
+- **Config backup and WebDAV sync**: both local exports and WebDAV sync support password encryption; leaving the password blank saves or uploads plaintext files.
 
 ## Your Controls
 

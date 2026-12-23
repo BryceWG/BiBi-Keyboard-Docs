@@ -1,5 +1,5 @@
 ---
-description: "Fixes for common BiBi Keyboard problems: failed recognition, exporting diagnostic logs, slow first run of local models, the floating ball disappearing, AIDL 403 errors and more"
+description: "Fixes for common BiBi Keyboard problems: failed recognition, exporting diagnostic logs, slow first run of local models, floating ball issues, AIDL 403 errors and more"
 ---
 
 # FAQ
@@ -58,4 +58,16 @@ A 403 usually means the linking switch in BiBi Keyboard is off: open `Settings �
 
 ## Floating ball disappears often
 
-Under `Settings → System → Other Settings → Keep-alive`, enable foreground keep-alive and request a battery optimization exemption. If the floating ball still disappears frequently, consider [enhanced keep-alive](/en/features/floating-ball#keep-alive).
+Under `Settings → System → Other Settings → Background Keep-Alive`, enable foreground keep-alive and request a battery optimization exemption. If the floating ball still disappears frequently, consider [enhanced keep-alive](/en/features/floating-ball#keep-alive).
+
+## Floating ball results fail to insert, mix characters, or break layout
+
+Some apps restrict accessibility insertion. Add the app to the **Compatibility write allowlist** under `Settings → Input → More Input Methods → Advanced`, enable compatibility writing for the current app from the floating ball menu, or try the IME Hook module. If insertion still fails, the result is copied to the clipboard so you can paste it manually. See [How results are inserted](/en/features/floating-ball#how-results-are-inserted).
+
+## Importing an encrypted backup fails with a password error
+
+Make sure you enter the encryption password you set when exporting that file. WebDAV sync and auto backup use the separate encryption password configured in WebDAV settings. If the password is correct and decryption still fails, the backup file may be damaged. See [Backup and Sync](/en/advanced/backup-restore).
+
+## Native AI editing does not take effect
+
+**Native editing by the recognition provider** currently works only when Gemini is active with its call mode set to Transcribe API and the source text is within the supported length limit. Otherwise BiBi Keyboard falls back to regular LLM editing, so check your Gemini settings or configure an LLM. See [Native AI Editing](/en/features/ai-postprocess#native-ai-editing).

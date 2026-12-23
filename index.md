@@ -2,7 +2,7 @@
 layout: home
 title: 说点啥输入法使用文档
 titleTemplate: 开源安卓 AI 语音输入法
-description: "说点啥输入法（BiBi Keyboard）使用文档：从安装和首次设置，到配置语音识别服务、AI 润色、悬浮球和外部输入法联动"
+description: "说点啥输入法（BiBi Keyboard）使用文档：从安装和首次设置，到配置语音识别服务、插件市场、AI 润色、悬浮球和外部联动"
 
 hero:
   name: 说点啥
@@ -31,7 +31,7 @@ hero:
 features:
   - icon: 🎤
     title: 多供应商支持
-    details: 支持火山引擎、硅基流动、腾讯云、OpenAI、OpenRouter、MiMo、Cohere、Gemini、DeepSeek 等 ASR 供应商，可随时切换，灵活选择最适合的语音识别服务
+    details: 内置火山引擎、硅基流动、腾讯云、OpenAI、Gemini 等多种云端与本地语音识别服务，也可通过插件市场按需安装更多扩展引擎，随时切换
 
   - icon: 🤖
     title: AI 智能后处理
@@ -47,7 +47,7 @@ features:
 
   - icon: 🎯
     title: 悬浮球输入
-    details: 独特的悬浮球功能，在任何键盘上都能使用语音识别，突破键盘限制，享受统一的语音输入体验
+    details: 在任何键盘和应用中都能调用语音识别，支持自定义手势、快捷菜单与悬浮球 AI 编辑，突破键盘限制
 
   - icon: ⚡
     title: 流式识别
@@ -55,7 +55,7 @@ features:
 
   - icon: 🎨
     title: 优秀 UI 设计
-    details: 采用 Miuix 与 Material 3 设计风格，深色模式，界面美观现代，支持动态取色，与系统完美融合
+    details: 采用 Miuix 与 Material 3 设计风格，支持深色模式与动态取色，与系统视觉风格自然融合
 
   - icon: 🔧
     title: 高度可定制

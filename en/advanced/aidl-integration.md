@@ -1,10 +1,16 @@
 ---
-description: "Let Fcitx5, Trime, Foxy and other keyboards use BiBi Keyboard’s speech recognition: setup steps for users and integration notes for developers"
+description: "Let other keyboards and apps use BiBi Keyboard's speech recognition via external IME linking (Fcitx5, Trime, Foxy) and Android system SpeechRecognizer / RecognizerIntent"
 ---
 
-# External IME Linking (AIDL)
+# External Integrations
 
-BiBi Keyboard (asr-keyboard) provides a standard AIDL service that lets other IMEs use its speech recognition. Four IMEs are currently supported:
+In addition to using BiBi Keyboard or the floating ball directly, other keyboards and regular apps can invoke BiBi Keyboard's speech recognition in two ways: **External IME Linking** for third-party keyboards (via AIDL or plugin protocols), and Android's standard **System Speech Recognition** interfaces (`SpeechRecognizer` and `RecognizerIntent`) for any app.
+
+All external entry points follow your active ASR provider, backup engine, and AI post-processing settings in BiBi Keyboard; callers cannot override your in-app configuration.
+
+## External IME Linking
+
+BiBi Keyboard exposes an AIDL service and a compatible voice-plugin protocol so third-party IMEs can trigger speech recognition directly. Four IMEs are currently supported:
 
 | IME | Protocol | Notes |
 | --- | -------- | ----- |
@@ -12,10 +18,6 @@ BiBi Keyboard (asr-keyboard) provides a standard AIDL service that lets other IM
 | [Modified Trime IME](https://github.com/BryceWG/trime-bibi-keyboard) | BiBi linking protocol | Voice key / toolbar microphone |
 | [fxliang's Fcitx5 IME](https://github.com/fxliang/fcitx5-android) | fxliang voice plugin protocol | IME-side recording; BiBi Keyboard recognizes |
 | Foxy IME | fxliang voice plugin protocol | Pick BiBi Keyboard in its voice input plugin |
-
-The server side uses a hand-written Binder protocol, but it is fully compatible with AIDL-generated stubs/proxies. Clients can use `.aidl` generated code, or call it via raw Binder `transact` (as Fcitx/Trime do).
-
-## User Guide
 
 ```mermaid
 sequenceDiagram
@@ -32,12 +34,10 @@ sequenceDiagram
   Ime->>User: Insert
 ```
 
-The ASR provider follows BiBi Keyboard's current settings. The calling IME cannot override it.
+All IME linking methods share a single prerequisite switch and do not require the floating ball or Accessibility service:
 
-All linking methods depend on the same prerequisite switch (the only prerequisite; no floating ball or accessibility service needed):
-
-1. Install the latest BiBi Keyboard (OSS or Pro; Pro is preferred if installed)
-2. Enable external linking in BiBi Keyboard: `Settings → Input → Input Settings → Audio & External Link → Allow external IME linking (AIDL)`
+1. Install the latest BiBi Keyboard (OSS or Pro; Pro is preferred when both are installed)
+2. Open `Settings → Input → Input Settings → Audio & External Link` and enable **Allow external IME linking (AIDL)**
 
 ### Modified Fcitx5
 
@@ -70,8 +70,8 @@ All linking methods depend on the same prerequisite switch (the only prerequisit
 - **Pro input-field context**: when Pro's input-field context option is enabled, the modified IME supplies limited cursor-adjacent text when requested for AI post-processing.
 - **Pro learn hotwords from corrections**: when enabled in Pro, the modified IME briefly observes corrections after a voice result is committed and reports the settled edit from the same input field. Password, email, URL, phone fields are excluded.
 
-::: tip AIDL vs floating-ball IME bridge
-AIDL linking is for modified IMEs such as Fcitx/Trime to actively call BiBi Keyboard recognition. IME Bridge instead uses LSPosed/LSPatch so the floating ball can send results through the current third-party keyboard. They serve different setups; most users only need the one that matches their IME workflow. See [IME Bridge Module](/en/advanced/ime-bridge).
+::: tip External IME linking vs. floating-ball IME Bridge
+External IME linking lets modified keyboards such as Fcitx5 and Trime call BiBi Keyboard directly from their own voice key. IME Bridge uses LSPosed or LSPatch so BiBi Keyboard's floating ball can insert text through your active third-party keyboard. Most users only need the option that fits their keyboard workflow; see [IME Bridge Module](/en/advanced/ime-bridge).
 
 ```mermaid
 flowchart TD
@@ -79,13 +79,37 @@ flowchart TD
   who -->|Floating ball writes into current IME| bridge{Can install IME Bridge?}
   bridge -->|yes| useBridge[Bridge: current IME inserts text]
   bridge -->|no| a11y[Use Accessibility insertion]
-  who -->|IME's own voice key| aidl{IME already integrates AIDL?}
-  aidl -->|yes| useAidl[AIDL: IME receives the result]
+  who -->|IME's own voice key| aidl{IME already integrates linking?}
+  aidl -->|yes| useAidl[External linking: IME receives the result]
   aidl -->|no| other[Use floating ball or BiBi Keyboard]
 ```
 :::
 
-## Developer Guide
+## System Speech Recognition {#system-speech-recognition}
+
+BiBi Keyboard also implements Android's two native speech recognition interfaces: `SpeechRecognizer` (`RecognitionService`) and `RecognizerIntent`. Any regular app that supports system speech recognition can use them without binding to a third-party keyboard and without enabling **Allow external IME linking (AIDL)**.
+
+### System default speech service (SpeechRecognizer)
+
+Once you set BiBi Keyboard as your device's default speech recognition service in Android system settings, apps that use Android's native `SpeechRecognizer` API (such as voice search, note apps, or productivity tools) can invoke BiBi Keyboard directly, receiving live partial previews when using a streaming engine and the final transcript when done.
+
+1. Open your Android system settings under **Default apps → Digital assistant / Voice input** (the exact label varies by device) and select **BiBi Keyboard** as the speech recognition service
+2. Make sure both BiBi Keyboard and the calling app have microphone permission
+3. Tap the voice button inside the target app to recognize with BiBi Keyboard
+
+### Foreground speech dialog (RecognizerIntent) {#recognizerintent}
+
+When another app starts speech input using Android's standard `RecognizerIntent` (`ACTION_RECOGNIZE_SPEECH`), Android shows a chooser or opens BiBi Keyboard's foreground recording dialog directly.
+
+1. Trigger voice input in the calling app and choose **BiBi Keyboard** if prompted
+2. Speak while BiBi Keyboard displays the foreground recording dialog with live preview
+3. Tap **Finish** or let auto-stop end the session to return the final transcript to the calling app, or tap Cancel / Back to abort
+
+Sessions invoked through either system interface are recorded in [Recognition History](/en/advanced/diagnostics) just like regular dictations.
+
+## Developer Guide (External IME AIDL)
+
+The server implements a hand-written Binder protocol that is fully compatible with standard AIDL-generated stubs and proxies. Third-party IMEs can either compile the `.aidl` files directly or invoke transactions via raw Binder `transact` calls as Fcitx5 and Trime do.
 
 ### Package priority
 
@@ -254,21 +278,10 @@ Returns semantic version name (`BuildConfig.VERSION_NAME`), e.g. `"4.4.5"`.
 
 ### Vendor & Streaming Mode Decision
 
-External calls always follow BiBi Keyboard's current settings (ignore SpeechConfig).
+External calls always follow the active provider, model, and streaming settings configured in BiBi Keyboard (ignoring `SpeechConfig` overrides):
 
-**Cloud vendors**:
-
-- **Volc**: `prefs.volcStreamingEnabled` selects `VolcStreamAsrEngine`
-- **DashScope**: `prefs.dashStreamingEnabled`
-- **Soniox**: `prefs.sonioxStreamingEnabled`
-- **ElevenLabs**: `prefs.elevenStreamingEnabled`
-- **OpenAI**: follows the in-app OpenAI streaming (Realtime) switch, for all invocation sources
-- **Gemini / SiliconFlow / Zhipu GLM / OpenRouter / Xiaomi MiMo / StepAudio / Cohere**: fixed non-streaming file engines
-
-**Local vendors**:
-
-- **X-ASR**: streaming only
-- **SenseVoice / FunASR Nano / Qwen3-ASR / Parakeet / FireRedASR V2**: non-streaming file engines (pseudo-streaming is UI-only and not exposed externally)
+- **Cloud providers and plugins**: whether streaming or non-streaming is used is determined by the selected provider/plugin and its current model configuration. Streaming-capable providers (such as Volcengine, Alibaba Qianwen, Tencent Cloud streaming categories, Soniox, ElevenLabs, OpenAI Realtime, Gemini Transcribe Live, and StepAudio streaming models) stream partial callbacks when configured for streaming.
+- **Local providers**: X-ASR streams natively, while other on-device offline models (such as SenseVoice, FunASR Nano, Qwen3-ASR, Parakeet, FireRedASR V2, and Cohere) run in non-streaming file mode for external calls (pseudo-streaming is UI-only and not exposed externally).
 
 ### Result Filters
 

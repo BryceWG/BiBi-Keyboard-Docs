@@ -1,5 +1,5 @@
 ---
-description: "Use BiBi Keyboard’s voice recognition from any keyboard with the floating ball: setup, status indicators, how text is inserted, staying alive in the background and permissions"
+description: "Use BiBi Keyboard’s voice recognition from any keyboard with the floating ball: custom gestures and menus, AI editing, text insertion, keep-alive and permissions"
 ---
 
 # Floating Ball
@@ -13,22 +13,24 @@ The floating ball is a draggable circular button overlay. It provides:
 - **Works with any IME**: use BiBi Keyboard ASR even when a third-party keyboard is active
 - **Global**: available in any app (settings, browser, chat apps, etc.)
 - **State indicator**: color/animation indicates current status
+- **Custom gestures and menu**: assign recording, menu, movement, and AI editing gestures to your preference, and reorder or hide menu items
+- **Floating-ball AI editing**: read text from the current input field, speak an edit instruction, and replace the text in place
 - **Free positioning**: drag anywhere; auto snap to screen edge
 - **Edge semi-hidden handle**: when always visible and resting on an edge, it can collapse to an arrow handle to reduce obstruction
 - **Stable across rotation**: remembers edge anchor so portrait/landscape switches keep edge side and relative position as much as possible
 
 ## States
 
-| State          | Description                             |
-| -------------- | --------------------------------------- |
-| **Idle**       | waiting; tap/hold to start recording    |
-| **Recording**  | recording audio with volume glow and peak ripples |
+| State          | Description                                         |
+| -------------- | --------------------------------------------------- |
+| **Idle**       | waiting; trigger with the configured recording gesture |
+| **Recording**  | recording audio with volume glow and peak ripples   |
 | **Processing** | recognizing; processing animation continues from the recording visual state |
-| **Done**       | checkmark; result has been inserted     |
+| **Done**       | checkmark; result has been inserted                 |
 
 ```mermaid
 flowchart TD
-  idle[Idle] -->|tap or hold| rec[Recording]
+  idle[Idle] -->|Recording gesture| rec[Recording]
   rec -->|stop| proc[Processing]
   rec -->|cancel| idle
   proc -->|success| doneNode[Done]
@@ -46,7 +48,7 @@ The screen animation requires the "Display over other apps" permission. Without 
 
 ## Setup & Configuration
 
-Floating-ball settings live under `Settings → Input → More Input Methods`, divided into five sections: "Shared recording settings", "Floating Ball Recording Mode", "Volume Key Recording Mode", "Shake Recording Mode", and "Advanced".
+Floating-ball settings live under `Settings → Input → More Input Methods`, divided into five sections: "Shared recording settings", "Floating Ball Recording Mode", "Volume Key Recording Mode", "Shake Recording Mode", and "Advanced". Keep-alive lives under `Settings → System → Other Settings → Background Keep-Alive`.
 
 ### Shared recording settings
 
@@ -61,14 +63,23 @@ These settings are shared by floating-ball, volume-key, and shake recording; the
 
 ### Floating Ball Settings
 
-| Setting                              | Default | Description                             |
-| ------------------------------------ | ------- | --------------------------------------- |
-| Use floating ball for voice recognition | off  | master switch; the ball is hidden when off |
-| Only show floating ball when keyboard is visible | on | hide automatically when the keyboard is hidden |
-| Hold the floating ball to record     | off     | hold to record; release to stop         |
-| Drag to move the floating ball       | on      | drag to reposition without entering move mode |
-| Floating ball transparency           | `1.0`   | 0.2-1.0; lower values reduce obstruction |
-| Floating ball size                   | `44dp`  | 28-96dp                                 |
+| Setting                              | Default             | Description                             |
+| ------------------------------------ | ------------------- | --------------------------------------- |
+| Use floating ball for voice recognition | off              | master switch; the ball is hidden when off |
+| Only show floating ball when keyboard is visible | on     | hide automatically when the keyboard is hidden |
+| Customize floating ball menu         | -                   | reorder, move up/down, and show or hide menu items |
+| Recording gesture                    | Single tap          | Single tap / Double tap / Press and hold (single choice) |
+| Menu gestures                        | Press and hold, then swipe | Swipe directly / Press and hold, then swipe / Double tap / Long press (multiple) |
+| Movement gestures                    | Drag directly, Move button in the floating ball menu | Drag directly / Press and hold, then drag / Double tap to enter move mode / Move button in the floating ball menu |
+| AI edit gestures                     | Press and hold      | Single tap / Double tap / Press and hold / Use menu button; defaults to Use menu button when Press and hold is used by recording or the menu's Press and hold option |
+| Floating ball transparency           | `100%`              | 30%–100%; lower values reduce obstruction |
+| Floating ball size                   | `44dp`              | 28–96dp                                 |
+
+#### Gestures and menu
+
+You can assign recording, menu, movement, and AI editing gestures independently on the settings page. Any gesture already assigned to another action is disabled automatically to prevent conflicts. Recording uses a single gesture, while the other three actions allow multiple triggers (each group keeps at least one active trigger).
+
+In **Customize floating ball menu**, you can drag items to reorder them or turn off items you rarely use. Clipboard upload and pull are hidden by default and can be enabled once clipboard sync is turned on. If a menu entry is currently the only trigger for moving the ball or starting AI editing, it cannot be hidden.
 
 #### Display & appearance
 
@@ -95,13 +106,6 @@ flowchart TD
 - After snapping to the left/right edge and staying idle, the floating ball can enter a semi-hidden state and show only an arrow handle; tap or drag the handle to expand quickly
 - On portrait/landscape rotation, it tries to keep the original edge side and relative height to reduce unexpected jumps to center
 
-#### Recording trigger
-
-"Hold the floating ball to record" decides the trigger:
-
-- Off (default): tap to start, then tap again to stop
-- On: hold to start and release to stop. Dragging far enough toward the menu or move direction cancels that recording and performs the corresponding action
-
 ### Volume Key Recording Mode
 
 If you prefer physical buttons, you can use volume keys to start or stop voice recognition while the keyboard is visible.
@@ -123,7 +127,7 @@ Volume key recording uses the Accessibility Service to detect keyboard visibilit
 
 If you'd rather not tap the floating ball, enable Shake Recording: shake the phone to start or stop recording. Useful when the phone is on a desk or when tapping is inconvenient.
 
-1. Open `Settings → Input → More Input Methods → Shake Recording`
+1. Open `Settings → Input → More Input Methods → Shake Recording Mode`
 2. Enable "Shake to start or stop recording"
 3. Adjust **Shake sensitivity**: Very sensitive / Sensitive / Default / Conservative / Very conservative. Move toward "Conservative" if it triggers too often, or toward "Sensitive" if it is hard to trigger
 4. Adjust options such as "Feedback when recording starts or stops", "Recording status reminder", and "Stop recording when keyboard disappears" in [Shared recording settings](#shared-recording-settings)
@@ -136,10 +140,9 @@ Shake detection relies on the accelerometer. Body movement while walking or ridi
 
 ### Advanced
 
-Located under `Settings → Input → More Input Methods → Advanced`, with three options:
+Located under `Settings → Input → More Input Methods → Advanced`:
 
-- **Accessibility write compatibility optimization**: in apps you select, a placeholder is inserted before recording to reduce leftover hint text in the final result (see [How results are inserted](#how-results-are-inserted))
-- **Use Android 13 Accessibility IME API** (shown on Android 13 and later only): works better in terminals, editors, and similar special cases; disables the compatibility optimization and streaming preview (see [How results are inserted](#how-results-are-inserted))
+- **Compatibility write allowlist**: search by app name or package name, select multiple apps, and save. Listed apps skip streaming previews during floating-ball recording and use compatibility mode to write only the final result, reducing failed insertions, mixed-up text, or layout issues.
 - **IME Hook module**: when the current third-party keyboard has a compatible LSPosed / LSPatch bridge module enabled, final floating-ball recognition text is inserted through that keyboard's own `InputConnection`, and keyboard visibility is reported by the keyboard itself. Best for apps that restrict accessibility insertion, or setups where third-party IME panel visibility should control the floating ball more accurately.
 
 ::: warning Advanced option
@@ -152,9 +155,25 @@ The IME Hook module requires an additional bridge module. It does not read exist
 - Focus a normal text field and keep the third-party keyboard open; sensitive fields are blocked
 - If recording fails, it does not automatically switch to the floating ball or BiBi Keyboard's own microphone; trigger it again
 
+## Floating Ball AI Editing
+
+Trigger AI editing with your AI edit gesture (Press and hold by default, or the menu button if Press and hold is already used by another action) or by tapping **AI editing** in the floating ball menu. If text is selected, only the selection is edited; otherwise the entire input field is edited.
+
+1. Focus a regular input field containing text (password and other sensitive fields are skipped)
+2. Trigger AI editing to start recording and speak your edit instruction, such as "make it more concise" or "translate to English"
+3. Trigger the gesture again or wait for auto-stop; once processing finishes, the text is replaced automatically
+
+::: info Requirements
+- Accessibility service must be enabled so BiBi Keyboard can read and replace text in the current field.
+- Standard mode requires a configured LLM. If you enable [native editing by the recognition provider](./ai-postprocess.md#native-ai-editing) and use a supported provider, that provider handles editing directly.
+- If replacing the text fails, the edited result is copied to your clipboard with a prompt so you can paste it manually.
+:::
+
+Normal floating-ball dictation gestures are paused while AI editing is active to prevent accidental triggers.
+
 ## How results are inserted
 
-Accessibility does not provide a true IME-style "insert text" API, and some apps (e.g. WeChat, QQ, some games) may restrict text input. Results actually follow the fallback chain below: when the IME Hook module is ready, the current keyboard inserts the text; otherwise Accessibility is used. A later step runs only if the previous one fails.
+Accessibility does not provide a true IME-style "insert text" API, and some apps (e.g. WeChat, QQ, some games) may restrict text input. Results follow the fallback chain below: when the IME Hook module is ready, the current keyboard inserts the text; otherwise Accessibility is used. A later step runs only if the previous one fails.
 
 ```mermaid
 flowchart TD
@@ -162,35 +181,32 @@ flowchart TD
   bridge -->|yes| brOk[Insert via current IME]
   brOk -->|fail| brInsertFail[Show a toast, do not fall back to Accessibility]
   bridge -->|no| a11y{Accessibility enabled?}
-  a11y -->|no| clipToast[Copy to clipboard and toast]
-  a11y -->|yes| pasteOnly{Clipboard-only package?}
-  pasteOnly -->|yes| clipToast
-  pasteOnly -->|no| newApi{Android 13 API on and OS 13+?}
-  newApi -->|yes| ime[Insert recognized text only]
+  a11y -->|no| clipToast[Copy to clipboard and prompt to paste manually]
+  a11y -->|yes| compat{On compatibility allowlist or no preview written?}
+  compat -->|yes| ime[Try Accessibility IME commit]
   ime -->|success| doneNode[Done]
-  ime -->|fail| setText
-  newApi -->|no| setText[Replace the whole field]
-  setText -->|success| cursor[Optionally restore cursor]
-  setText -->|fail| paste[Paste recognized text]
+  ime -->|fail| paste[Try pasting the final result]
+  compat -->|no| setText[Replace the whole field with the final result]
+  setText -->|success| doneNode
+  setText -->|fail| clipToast
   paste -->|success| restoreClip[Restore clipboard]
   paste -->|fail| clipToast
 ```
 
 ### Insertion methods & advanced options
 
-The floating ball inserts results at the active cursor via the accessibility service. Configure behavior under `Settings → Input → More Input Methods → Floating Ball Settings → Advanced Features`:
+The floating ball inserts results at the active cursor via the accessibility service. Configure under `Settings → Input → More Input Methods → Advanced`:
 
-- **Use Android 13 Accessibility IME API** (Android 13 and later): inserts text directly via Android 13's Accessibility IME API, improving reliability in terminal emulators, code editors, and complex web views. When enabled, streaming preview is disabled, and "Text input compatibility optimization" is automatically bypassed.
-- **Text input compatibility optimization**: attempts to avoid mixing placeholder hint text with recognized results in traditional accessibility insertion mode.
-- **Copy to clipboard only**: copies recognition results directly to the clipboard with a toast notification instead of typing them into the active app.
+- **Compatibility write allowlist**: in listed apps, streaming previews are not shown and only the final result is written in compatibility mode. Useful for apps with failed insertions, mixed-up text, or layout issues. You can also quickly enable/disable compatibility writing for the current app from the floating ball menu ("Enable compatibility writing for ..." / "Disable compatibility writing for ...").
+- **IME Hook module**: when enabled, the current keyboard inserts text through its own `InputConnection` first, useful when apps restrict accessibility insertion or when accurate keyboard visibility matters.
 
 ::: tip Tip
-The compatibility optimization can reduce leftover hint text in some apps, but insertion still follows the fallback chain above and is not perfect. For best reliability, prefer the BiBi Keyboard IME, the IME Hook module, or Fcitx5 AIDL linking.
+Compatibility writing helps with some apps but app restrictions can still interfere. If insertion fails, try adding the app to the compatibility write allowlist, using the IME Hook module, or using the BiBi Keyboard IME or AIDL linking.
 :::
 
 ## Keep-alive
 
-If your device aggressively kills background services and the floating ball/accessibility gets reclaimed, enable keep-alive under `Settings → System → Other Settings → Keep-alive`:
+If your device aggressively kills background services and the floating ball/accessibility gets reclaimed, enable keep-alive under `Settings → System → Other Settings → Background Keep-Alive`:
 
 - **Foreground keep-alive (recommended first)**: suitable for most users. It shows a persistent notification and improves background survival.
 - **Persistent notification status**: after foreground keep-alive is enabled, the notification refreshes basic floating-service status so you can confirm it is still working.
@@ -216,7 +232,7 @@ The floating ball requires the following system permissions:
 
 ### 2. Accessibility permission
 
-**Purpose**: insert recognition result into the active editor. Floating ball, volume-key, and shake recording also rely on this service.
+**Purpose**: insert recognition results into the active editor, support compatibility writing, and read/replace text for floating AI editing. Floating ball, volume-key, and shake recording also rely on this service.
 
 **How to grant**:
 
@@ -224,7 +240,7 @@ The floating ball requires the following system permissions:
 2. Enable "BiBi Keyboard speech accessibility service"
 
 ::: warning Privacy
-BiBi Keyboard's accessibility service is **only used for text insertion**. It does not read screen content or collect sensitive info.
+BiBi Keyboard's accessibility service only accesses necessary information for text insertion, foreground app detection, floating-ball AI editing, and input-field context when you enable it. It does not read other screen content, and password or other sensitive fields are rejected.
 :::
 
 ::: info Insertion without accessibility
@@ -248,36 +264,26 @@ On newer Android versions, a microphone foreground-service notification may appe
 
 ### Basic
 
-1. **Start recording**:
-   - Default: tap the floating ball to start; tap again to stop
-   - Hold mode: hold to start; release to stop (enable in settings)
-2. **Stop recording**:
-   - Tap mode: tap again
-   - Hold mode: release finger
-3. **Cancel**:
-   - Swipe up/left while holding (hold mode)
-   - Long-press to cancel (tap mode)
+1. **Start recording**: use the configured recording gesture; by default, tap the floating ball
+2. **Stop recording**: repeat the configured recording gesture (for example, tap again by default, or release when using hold)
+3. **Cancel processing**: trigger the recording gesture again while recognition is processing to cancel the session
 
 ### Advanced
 
-- **Radial menu**: long-press and drag toward the screen center to open the menu; release on a menu item to trigger it. Items include:
-  - switch AI polish prompt
-  - switch ASR provider
-  - switch IME
-  - move floating ball
-  - toggle auto-stop on silence
-  - toggle AI polish
-  - view recognition history
-  - upload/pull clipboard (requires clipboard sync enabled)
-  - settings
-- **Drag**: by default you can drag to move directly. If "Drag to move" is disabled, long-press for ~2s (two vibration feedbacks) to enter move mode, or pick "Move floating ball" from the menu
+- **Floating ball menu**: open with the configured menu gesture (by default, long-press and drag toward the screen center), then release on an item to trigger it. Items and order are customizable in "Customize floating ball menu".
+- **Move**: drag directly by default, or pick "Move floating ball" from the menu; you can also choose press-and-hold then drag or double tap to enter move mode in movement gestures
+- **AI editing**: trigger with the AI edit gesture or the "AI editing" menu item; see above
 - **Reset**: tap "Reset floating ball position" in settings
 
 ### Continuous speaking with floating ball <Badge type="warning" text="Pro" />
 
 In Pro, continuous speaking mode can also run from the floating ball. When enabled, the floating ball listens locally, starts a segment when VAD detects speech, submits the segment after silence, and then keeps waiting for the next segment.
 
-This is useful when you want continuous dictation in the current app without switching to the BiBi Keyboard panel. It keeps the microphone listening longer than normal hold/tap recording, so battery usage is higher; in noisy environments, switch back to normal recording mode.
+This is useful when you want continuous dictation in the current app without switching to the BiBi Keyboard panel. It keeps the microphone listening longer than normal recording, so battery usage is higher; in noisy environments, switch back to normal recording mode. Toggle it from the floating ball menu.
+
+### Input field context <Badge type="warning" text="Pro" />
+
+When Pro's "Use input field context" is enabled, floating-ball recordings inserted through Accessibility or IME Bridge capture text near the cursor at recording start as reference for automatic preset selection and final AI polish; password and other sensitive fields are skipped. See [Input Field Context](/en/pro/features#input-field-context) for setup and privacy details.
 
 ## Common issues
 
@@ -286,20 +292,22 @@ This is useful when you want continuous dictation in the current app without swi
 Possible causes:
 
 1. Overlay permission not granted
-2. Master switch off → check `Settings → Input → More Input Methods → Floating Ball Settings → Use floating ball for voice recognition`
+2. Master switch off → check `Settings → Input → More Input Methods → Floating Ball Recording Mode → Use floating ball for voice recognition`
 3. "Only show when keyboard is visible" enabled (you need to show keyboard first)
 4. System battery optimization/background restrictions kill the app or its accessibility service
-   - You can enable "Foreground keep-alive" under `Settings → System → Other Settings → Keep-alive`, and request battery whitelist
+   - You can enable "Foreground keep-alive" under `Settings → System → Other Settings → Background Keep-Alive`, and request battery whitelist
 
 ### Cannot insert text
 
 Possible causes:
 
 1. Accessibility permission not granted → check accessibility settings, or use the IME Hook module instead
-2. The target app blocks accessibility text input → try enabling "Accessibility write compatibility optimization"
+2. The target app blocks accessibility input or produces mixed text/layout issues → add the app to the "Compatibility write allowlist", or quickly enable compatibility writing from the floating ball menu
+3. If insertion still fails, the result is copied to the clipboard with a prompt to paste manually
 
 ## Related
 
+- [Gestures](./gestures.md)
 - [Voice Input Basics](./voice-input.md)
 - [Recording Modes](./recording-modes.md)
 - [AI Post-processing](./ai-postprocess.md)

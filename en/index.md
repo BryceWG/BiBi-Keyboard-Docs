@@ -2,7 +2,7 @@
 layout: home
 title: BiBi Keyboard Docs
 titleTemplate: Open-source AI voice keyboard for Android
-description: "Documentation for BiBi Keyboard, an open-source AI voice keyboard for Android: installation, speech recognition providers, AI post-processing, the floating ball and more"
+description: "Documentation for BiBi Keyboard, an open-source AI voice keyboard for Android: installation, speech recognition providers, plugins, AI post-processing, and the floating ball"
 
 hero:
   name: BiBi Keyboard
@@ -28,7 +28,7 @@ hero:
 features:
   - icon: 🎤
     title: Multiple ASR Providers
-    details: Supports ASR providers like Volcengine, SiliconFlow, Tencent Cloud, OpenAI, OpenRouter, MiMo, Cohere, Gemini, DeepSeek and more. Switch anytime and choose what works best.
+    details: Built-in cloud and on-device speech recognition engines such as Volcengine, SiliconFlow, Tencent Cloud, OpenAI, and Gemini, plus a plugin market for installing additional extensions anytime.
 
   - icon: 🤖
     title: AI Post-processing
@@ -44,7 +44,7 @@ features:
 
   - icon: 🎯
     title: Floating Ball Voice Input
-    details: Use voice recognition anywhere, even on other keyboards, via a floating ball overlay for a unified voice input experience.
+    details: Use voice recognition in any app or keyboard via a floating ball overlay, with customizable gestures, quick menus, and floating-ball AI editing.
 
   - icon: ⚡
     title: Streaming Recognition
@@ -52,7 +52,7 @@ features:
 
   - icon: 🎨
     title: Excellent UI Design
-    details: Miuix and Material 3 design style, dark mode, beautiful and modern UI, support dynamic color, blending nicely with the system.
+    details: Miuix and Material 3 design styles with dark mode and dynamic color support that blend naturally with your system.
 
   - icon: 🔧
     title: Highly Customizable

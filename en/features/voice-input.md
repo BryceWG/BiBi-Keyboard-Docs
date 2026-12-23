@@ -1,5 +1,5 @@
 ---
-description: "How voice input works in BiBi Keyboard: cloud and local recognition engines, streaming vs. non-streaming, segmented recording, backup engines and recognition enhancements"
+description: "How voice input works in BiBi Keyboard: cloud and local engines, streaming, speaker extraction, segmented recording, backup engines and recognition enhancements"
 ---
 
 # Voice Input Basics
@@ -21,6 +21,7 @@ mindmap
       BiBi Keyboard
       Floating ball
       External IME
+      RecognizerIntent
     Stop
       Manual
       Auto-stop on silence
@@ -37,21 +38,21 @@ mindmap
 
 ## Supported ASR Providers
 
-BiBi Keyboard supports the ASR providers below, grouped into cloud and local:
+BiBi Keyboard supports the ASR providers below, grouped into cloud and local; you can also install extension plugins from **Provider Management** and **Plugin Market**; see [Plugins & Plugin Market](./plugins.md).
 
 ### Cloud ASR
 
 | Provider                          | Streaming | Duration limit (non-streaming) | Notes                                                                                                 |
 | --------------------------------- | --------- | ------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | **Volcengine**                    | ✅        | 1 hour                         | New users often get free quota; supports bidirectional streaming                                      |
-| **SiliconFlow**                   | ❌        | 20 min                         | Built-in free ASR (SenseVoiceSmall / TeleSpeechASR); supports Qwen3-Omni transcription (own key)     |
+| **SiliconFlow**                   | ❌        | 20 min                         | Built-in free SenseVoiceSmall; own key supports Qwen3-Omni, Qwen3-ASR, and XingChen models |
 | **ElevenLabs**                    | ✅        | 20 min                         | High-accuracy English; supports both file and streaming                                               |
 | **OpenAI**                        | ✅        | 20 min                         | Default `gpt-4o-mini-transcribe`; supports multiple channels and Realtime streaming                    |
 | **Alibaba Qianwen** (formerly DashScope) | ✅ | 5 min | Qwen-Audio-3.0 / Qwen-Audio-3.1 / Fun-ASR / Qwen3-ASR / Qwen3.5-Omni; streaming and non-streaming |
-| **Tencent Cloud ASR**             | ✅        | —                              | Streaming and file ASR (Flash); Chinese/English, multilingual, domain engines    |
-| **Gemini (Google)**               | ❌        | 4 hours                        | File-based multimodal speech understanding                                                            |
+| **Tencent Cloud ASR**             | ✅        | —                              | Hunyuan Hy ASR (streaming), large-model/standard streaming, and file ASR (Flash) |
+| **Gemini (Google)**               | ✅/❌     | 4 hours                        | Native multimodal or Transcribe API; file and Live API streaming                                      |
 | **Soniox**                        | ✅        | 1 hour                         | Supports multi-language prompts; both streaming and file modes                                         |
-| **StepAudio**                     | ❌        | 20 min                         | StepAudio 2.5 online ASR with Chinese/English and ITN                                                  |
+| **StepAudio**                     | ✅/❌     | 20 min                         | Non-streaming and streaming models, Chinese/English, and ITN                                           |
 | **Zhipu (GLM)**                   | ❌        | 20 min                         | GLM-ASR; supports context prompt parameters                                                            |
 | **OpenRouter**                    | ❌        | 20 min                         | Calls compatible ASR / multimodal transcription models through OpenRouter                              |
 | **MiMo (Xiaomi)**                 | ❌        | 20 min                         | MiMo v2.5 ASR / audio-understanding models with language selection and System Prompt                    |
@@ -109,7 +110,7 @@ For provider sign-up, configuration steps and local model downloads, see [First 
 
 **Supported engines**:
 
-- Cloud: Volcengine, Soniox, Alibaba Qianwen (formerly DashScope), ElevenLabs, OpenAI Realtime
+- Cloud: Volcengine, Tencent Cloud ASR, Soniox, Alibaba Qianwen (formerly DashScope), ElevenLabs, OpenAI Realtime, Gemini Transcribe Live, StepAudio (streaming model)
 - Local: X-ASR
 
 ### Non-streaming recognition (file upload)
@@ -135,6 +136,22 @@ To reduce waiting time on long recordings, **both online and local non-streaming
 - Streaming is great for long recordings and low-latency feedback.
 - File mode is great for short audio when accuracy matters more.
   :::
+
+## Speaker Extraction (Isolate the Target Speaker)
+
+BiBi Keyboard offers an **Audio quality optimization** option that uses a voiceprint during recording to isolate the target speaker and reduce interference from other voices. Processing runs locally before recognition.
+
+1. Open `Settings → Input → Input Settings → Audio & External Link`
+2. Under **Audio quality optimization**, choose **Speaker extraction**; **Speaker extraction settings** then appears
+3. Download or import a model:
+   - **Official INT8**: about 66.4 MiB, recommended for faster CPUs
+   - **Distilled INT8**: about 27.3 MiB, lightweight model
+4. In a quiet place, read aloud for 5–10 seconds to record your personal voice sample. The recording stays on this device; adjust the model unload policy as needed
+5. Return to the keyboard or floating ball and record as usual
+
+::: warning Note
+Speaker extraction reduces interference from other voices, but may slightly reduce recognition quality in quiet environments. If results are worse, switch **Audio quality optimization** back to **Off**.
+:::
 
 ## Segmented Recording
 
@@ -222,7 +239,6 @@ When downloading local models, you can choose a download source and see latency.
 ## Recognition Enhancements (Optional)
 
 - **Continuous recording while visible**: `Settings → Input Settings → Continuous recording while visible`. BiBi Keyboard records locally while the keyboard or floating ball is visible so recognition can start faster after you press the mic, reducing recording latency; audio before the trigger is not uploaded.
-- **Offline denoise for non-streaming ASR**: `Settings → Input Settings → Offline denoise for non-streaming ASR` (applies to file-mode and local offline recognition)
 - **Compress audio before upload**: `Settings → Input → Input Settings → Audio & External Link → Compress audio before upload`. For supported online non-streaming providers, audio is encoded as M4A/AAC, OGG Opus, or WAV before upload to reduce request size and waiting time; custom compatible OpenAI transcription endpoints use WAV for better compatibility.
 - **Remove trailing punctuation and emoji**: `Settings → Input Settings → Remove trailing punctuation and emoji`. Set a word/character threshold so short results drop trailing punctuation/emoji while longer text keeps its ending.
 
@@ -232,7 +248,7 @@ You can view history records in `Settings → Smart → Recognition History`. Hi
 
 - **Keyboard input**
 - **Floating ball input**
-- **External input** (for example, via external AIDL integration)
+- **External input** (for example, via external IME linking, IME Bridge, or Android system speech recognition)
 
 Each record shows basic info (provider, source, AI processing status, word count, audio duration). When available, it also shows these elapsed-time metrics:
 
@@ -255,6 +271,10 @@ If you add the "Recognition history" extension button in the custom keyboard lay
 - **Swipe left** on an entry: recognize again (requires the recording audio to be kept for that entry)
 
 Recognition History also links to [API Log and Recording Test](/en/advanced/diagnostics), where you can inspect ASR / LLM call summaries, local model loading records, and current recording-test results.
+
+## Calls from Other Apps
+
+In addition to using BiBi Keyboard or the floating ball directly, other apps can invoke BiBi Keyboard through Android's standard speech recognition interfaces (`SpeechRecognizer` and `RecognizerIntent`) or through external IME linking. All of these entry points follow your active ASR provider and AI post-processing settings. See [External Integrations → System Speech Recognition](/en/advanced/aidl-integration#system-speech-recognition).
 
 ## Related
 

@@ -96,7 +96,7 @@ BiBi Keyboard provides one-tap setup options for your first ASR configuration:
    - 📦 Local Model
 4. Follow the in-app steps
 
-"Free Cloud Service" works out of the box with the built-in free recognition service; "Online Model (Custom)" requires your own API key; "Local Model" downloads and uses the offline SenseVoice Small model automatically.
+"Free Cloud Service" works out of the box with the built-in free recognition service; "Online Model (Custom)" requires your own API key; "Local Model" downloads and uses the offline SenseVoice Small model automatically. Later, open **Provider Management** and **Plugin Market** under `Settings → Smart → Speech Recognition Settings` to view, install, or manage extension plugins.
 
 ### App language
 

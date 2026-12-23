@@ -9,6 +9,7 @@ description: "各家语音识别服务的注册、开通和 API Key 获取方法
 ## 开始前
 
 - 进入应用 `设置 → 智能 → 语音识别设置`，在「语音识别服务商」中选择目标供应商
+- 在「语音识别供应商管理」中可打开「供应商管理」与「插件市场」，安装、管理和更新扩展插件，详见[插件与插件市场](/features/plugins)
 - 云端供应商通常需要填写 `API Key` / `Access Token` 等凭证
 - 本地模型需先下载/导入模型文件（首次加载可能需要几秒）
 
@@ -26,11 +27,11 @@ API Key / Access Token 属于敏感信息，请勿截图公开或分享给他人
 | **OpenAI**（兼容接口）                                                                       | 云端 | ✅/❌    | 使用 OpenAI/兼容端点，支持文件识别与 Realtime 流式 |
 | **OpenRouter**                                                                               | 云端 | ❌       | 使用 OpenRouter API Key 调用兼容 ASR 模型          |
 | **Alibaba Qianwen**<br>阿里千问（原 DashScope）                                                            | 云端 | ✅/❌      | 性价比与识别效果均衡                               |
-| **Tencent Cloud ASR**<br>腾讯云 ASR                                                          | 云端 | ✅/❌      | 实时流式与录音文件识别极速版，引擎与语言可选       |
-| **Gemini**                                                                                   | 云端 | ❌       | 小用量体验 / 文件识别                              |
+| **Tencent Cloud ASR**<br>腾讯云 ASR                                                          | 云端 | ✅/❌      | Hy ASR（流式）、大模型/普通流式与录音文件识别极速版 |
+| **Gemini**                                                                                   | 云端 | ✅/❌      | 原生多模态或 Transcribe API，支持文件与 Live API 流式 |
 | **MiMo**<br>小米                                                                             | 云端 | ❌       | MiMo v2.5 ASR / 音频理解模型                       |
 | **Soniox**                                                                                   | 云端 | ✅/❌      | 海外服务、流式稳定性较好                           |
-| **StepAudio**                                                                                | 云端 | ❌       | 阶跃星辰在线 ASR，支持中英文与 ITN                 |
+| **StepAudio**                                                                                | 云端 | ✅/❌      | 阶跃星辰在线 ASR，支持非流式与流式识别、中英文与 ITN |
 | **Zhipu**<br>智谱 GLM                                                                        | 云端 | ❌       | 低成本、简单接入                                   |
 | **Cohere**                                                                                   | 云端 | ❌       | Cohere Transcribe 文件识别与多语言转写             |
 | **DeepSeek**                                                                                 | 云端 | ❌       | 非流式文件识别，需单独配置 DeepSeek ASR API Key    |
@@ -55,11 +56,11 @@ API Key / Access Token 属于敏感信息，请勿截图公开或分享给他人
 
 1. 在 `设置 → 智能 → 语音识别设置` 中选择 **SiliconFlow**
 2. 保持「免费 ASR」相关开关为开启
-3. 在可用的免费模型之间切换即可：`FunAudioLLM/SenseVoiceSmall`、`TeleAI/TeleSpeechASR`，以及 XingChen 系列（`XingChenAGI/XingChenASR-V3.2`、`XingChenASR-V3.2-Ultra`、`XingChenGSR-V1.0`）
+3. 免费模型为 `FunAudioLLM/SenseVoiceSmall`，保持选中即可使用
 
 ### 使用自有 API Key（可选）
 
-使用自己的 SiliconFlow API Key 时，除免费模型外还可使用付费模型：`Qwen/Qwen3-Omni-30B-A3B-Instruct`、`Qwen/Qwen3-Omni-30B-A3B-Thinking`、`Qwen/Qwen3-ASR-1.7B`。
+使用自己的 SiliconFlow API Key 时，除 `FunAudioLLM/SenseVoiceSmall` 外还可使用付费模型：`Qwen/Qwen3-Omni-30B-A3B-Instruct`、`Qwen/Qwen3-Omni-30B-A3B-Thinking`、`Qwen/Qwen3-ASR-1.7B`，以及 XingChen 系列（`XingChenAGI/XingChenASR-V3.2`、`XingChenAGI/XingChenASR-V3.2-Ultra`、`XingChenAGI/XingChenGSR-V1.0`）。
 
 1. 注册并登录：[硅基流动官网](https://cloud.siliconflow.cn/)
 2. 在控制台进入「API 密钥」，创建并复制 Key
@@ -190,31 +191,29 @@ OpenRouter 供应商用于通过 OpenRouter 调用兼容的 ASR / 多模态转�
 1. 打开 `设置 → 智能 → 语音识别设置`，选择 **腾讯云 ASR**
 2. 填入 `AppId`、`SecretId`、`SecretKey`
 3. 在「识别引擎」中选择类型：
-   - 流式：`大模型流式语音识别 2.0`、`大模型流式语音识别 1.0`、`普通流式语音识别`（默认）
+   - 流式：`Hy ASR（流式）`、`大模型流式语音识别 2.0`、`大模型流式语音识别 1.0`、`普通流式语音识别`（默认）
    - 非流式：`大模型录音文件识别极速版`、`普通录音文件识别极速版`
 4. 在「识别语言」中选择语言。
-5. 使用流式引擎时，可按需设置「自动断句」（与[录音判停](/features/vad)相互独立）：
-   - **开启**：服务端按静音断句，每次停顿触发一次断句
-   - **关闭**：服务端不按静音断句，超过 60 秒的音频会被强制切分
 
 ## Gemini
 
-Gemini 适合小用量体验，通常以文件识别为主。
+Gemini 支持 Gemini 原生多模态与 Transcribe API 两种调用模式；Transcribe API 除文件转写外，还可通过 Live API 进行流式识别。
 
 1. 进入 API Keys 页面：[Google AI Studio](https://aistudio.google.com/api-keys)
 2. 创建并复制 Key
-3. 填入说点啥对应的 Gemini 配置项
+3. 在 `设置 → 智能 → 语音识别设置` 中选择 **Gemini** 并填写配置
 
 ![创建 Gemini Key](/images/getting-started/asr-providers/gemini-api-key.png)
 
 ### 调用模式
 
-在「调用模式」中可选择两种转写方式，均为非流式（录音结束后一次性上传识别）：
+在「调用模式」中选择：
 
-- **Gemini**：使用 Gemini 多模态模型进行音频理解转写，可配合「最低思考强度」获得更快的逐字转写。
-- **Transcribe**：使用 Gemini Transcribe 专用转写接口，音频以单条请求内嵌上传，默认模型为 `gemini-3.5-transcribe`。可额外设置：
-  - **识别语言**：自动、简体普通话、繁体粤语、美式英语、日语、韩语，或填写自定义 BCP-47 代码
-  - **Smart 转录**：开启后移除语气词、纠正口误并重排格式（可能改变逐字内容）；关闭则逐字转录，保留语气词、重复和口误
+- **Gemini 原生多模态**：使用 Gemini 多模态模型进行非流式音频转写。填写 Endpoint、API Key、识别模型（默认 `gemini-2.5-flash`）和可选的转录提示词后即可使用；开启「最低思考强度」可以获得更快、更接近原文的结果。
+- **Transcribe API**：使用 Gemini Transcribe 专用转写接口，同时支持非流式与流式模型：
+  - **识别模型**：内置 `gemini-3.5-transcribe`（默认，非流式）、`gemini-transcribe-1`（非流式）、`gemini-3.5-transcribe-live`（流式）和 `gemini-transcribe-live-1`（流式），也可以填写自定义模型 ID。填写自定义模型时，可按模型能力开启或关闭「Live API」流式开关。
+  - **识别语言**：支持多选常见语言或填写自定义语言代码，留空时由服务端自动识别。
+  - **Smart 润色**：开启后会自动移除语气词、纠正口误并整理格式（可能会改写部分措辞）；关闭时则尽量保持逐字转录。
 
 ## MiMo（小米） {#mimo-xiaomi}
 
@@ -254,16 +253,13 @@ Soniox 支持流式与非流式；流式稳定性较好。
 
 ## StepAudio {#stepaudio}
 
-StepAudio 是阶跃星辰提供的在线 ASR 服务，目前在说点啥中以非流式方式使用。
+StepAudio 是阶跃星辰提供的在线 ASR 服务，支持非流式和流式两种识别方式。
 
 1. 打开 [StepFun 控制台](https://platform.stepfun.com/)，按控制台入口进入 API Key 页面，创建并复制 Key
 2. 在 `设置 → 智能 → 语音识别设置` 中选择 **StepAudio**
-3. 选择请求端点：
-   - 按量付费
-   - Coding Plan
-   - 自定义
+3. 选择请求端点（**按量付费**、**Coding Plan** 或 **自定义**）。如果选择「自定义」，请分别填写非流式 Endpoint 和以 `wss://` 开头的流式 Endpoint
 4. 填入当前端点对应的 `StepFun API Key`。不同端点预设会分别保存 Key，切换端点后请重新确认
-5. 选择模型（`stepaudio-2.5-asr`、`stepaudio-3-asr-max` 或自定义模型 ID）、识别语言（中文 / 英文 / 自动）并按需开启 ITN
+5. 选择模型（`stepaudio-2.5-asr` 为默认非流式模型，另有 `stepaudio-3-asr-max`、流式模型 `stepaudio-2.5-asr-stream` 或自定义模型 ID），再设置识别语言和是否开启 ITN
 
 ## 智谱 GLM {#zhipu-glm}
 

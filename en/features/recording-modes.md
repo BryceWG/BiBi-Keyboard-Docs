@@ -19,20 +19,17 @@ flowchart TD
   where -->|Keyboard| ime{Tap to toggle?}
   ime -->|off| hold[Hold to record, release to stop]
   ime -->|on| tap[Tap to start, tap again to stop]
-  where -->|Floating ball| ball{Hold floating ball to record?}
-  ball -->|off| tapBall[Tap to start or stop]
-  ball -->|on| holdBall[Hold to start, release to stop]
+  where -->|Floating ball| ball[Start or stop with the configured recording gesture]
   hold --> stopHow
   tap --> stopHow
-  tapBall --> stopHow
-  holdBall --> stopHow
+  ball --> stopHow
   stopHow{Auto-stop}
   stopHow -->|Manual control| userStop[Wait for user action]
   stopHow -->|Stop when speech ends| vad[Stop after silence window]
   stopHow -->|Timeout stop| timeout[Stop at max duration]
 ```
 
-Press-and-hold on the keyboard suppresses auto-stop on silence until you release. "Continuous recording while visible" reduces the startup delay after you press the mic; see [Continuous Recording While Visible](#continuous-recording-while-visible) below.
+Press-and-hold on the keyboard suppresses auto-stop on silence until you release. Floating ball recording (tap, double tap, or long press), menu, move, and AI editing gestures are configured separately under `Settings → Input → More Input Methods`. "Continuous recording while visible" reduces the startup delay after you press the mic; see [Continuous Recording While Visible](#continuous-recording-while-visible) below.
 
 ## Press and hold (default)
 

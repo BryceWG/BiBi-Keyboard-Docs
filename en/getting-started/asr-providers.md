@@ -9,6 +9,7 @@ This page covers how to register, obtain credentials, and configure ASR provider
 ## Before you start
 
 - Open `Settings → Smart → Speech Recognition Settings` and select your provider under "Speech Recognition Provider".
+- In "Speech Recognition Provider Management", open **Provider Management** and **Plugin Market** to install, manage, and update extension plugins; see [Plugins & Plugin Market](/en/features/plugins).
 - Cloud providers usually require an `API Key` / `Access Token`.
 - Local models require downloading/importing model files (first load may take a few seconds).
 
@@ -26,11 +27,11 @@ API keys and access tokens are sensitive. Do not share them publicly. If you sus
 | **OpenAI** (compatible)                                                                    | Cloud | ✅/❌      | OpenAI/compatible file or Realtime transcription     |
 | **OpenRouter**                                                                             | Cloud | ❌         | Use an OpenRouter API key with compatible ASR models |
 | **Alibaba Qianwen** (formerly DashScope)                                                    | Cloud | ✅/❌      | Balanced accuracy and cost                           |
-| **Tencent Cloud ASR**                                                                      | Cloud | ✅/❌      | Real-time streaming plus file ASR (Flash)            |
-| **Gemini**                                                                                 | Cloud | ❌         | Small usage / file-based recognition                 |
+| **Tencent Cloud ASR**                                                                      | Cloud | ✅/❌      | Hy ASR (streaming), large-model/standard streaming, and file ASR (Flash) |
+| **Gemini**                                                                                 | Cloud | ✅/❌      | Native multimodal or Transcribe API; file and Live API streaming |
 | **MiMo (Xiaomi)**                                                                          | Cloud | ❌         | MiMo v2.5 ASR / audio-understanding models           |
 | **Soniox**                                                                                 | Cloud | ✅/❌      | Stable streaming, international usage                |
-| **StepAudio**                                                                              | Cloud | ❌         | StepFun online ASR, Chinese/English and ITN          |
+| **StepAudio**                                                                              | Cloud | ✅/❌      | StepFun online ASR supporting non-streaming and streaming, Chinese/English, and ITN |
 | **Zhipu GLM**                                                                              | Cloud | ❌         | Simple integration, lower cost                       |
 | **Cohere**                                                                                 | Cloud | ❌         | Cohere Transcribe file-based multilingual ASR        |
 | **DeepSeek**                                                                               | Cloud | ❌         | Non-streaming file recognition |
@@ -55,11 +56,11 @@ SiliconFlow provides a built-in free ASR option (no key required) and paid model
 
 1. In `Settings → Smart → Speech Recognition Settings`, select **SiliconFlow**
 2. Keep the “Free ASR” toggles enabled
-3. Switch between the free models as needed: `FunAudioLLM/SenseVoiceSmall`, `TeleAI/TeleSpeechASR`, and the XingChen series (`XingChenAGI/XingChenASR-V3.2`, `XingChenASR-V3.2-Ultra`, `XingChenGSR-V1.0`)
+3. The free model is `FunAudioLLM/SenseVoiceSmall`; keep it selected
 
 ### Use your own API key (optional)
 
-With your own SiliconFlow API key, paid models are also available: `Qwen/Qwen3-Omni-30B-A3B-Instruct`, `Qwen/Qwen3-Omni-30B-A3B-Thinking`, and `Qwen/Qwen3-ASR-1.7B`.
+With your own SiliconFlow API key, paid models are also available: `Qwen/Qwen3-Omni-30B-A3B-Instruct`, `Qwen/Qwen3-Omni-30B-A3B-Thinking`, `Qwen/Qwen3-ASR-1.7B`, and the XingChen series (`XingChenAGI/XingChenASR-V3.2`, `XingChenAGI/XingChenASR-V3.2-Ultra`, `XingChenAGI/XingChenGSR-V1.0`).
 
 1. Sign up / log in: https://cloud.siliconflow.cn/
 2. Create an API key in the console
@@ -188,31 +189,29 @@ Tencent Cloud Speech Recognition supports **real-time streaming** and **file-bas
 1. Open `Settings → Smart → Speech Recognition Settings` and select **Tencent Cloud ASR**
 2. Enter `AppId`, `SecretId`, and `SecretKey`
 3. Choose a **Recognition engine**:
-   - Streaming: `Large model streaming ASR 2.0`, `Large model streaming ASR 1.0`, `Standard streaming ASR` (default)
+   - Streaming: `Hunyuan Hy ASR (Streaming)` (model `Hy-ASR`; `Hy-ASR-3.0-preview` migrates automatically), `Large model streaming ASR 2.0`, `Large model streaming ASR 1.0`, `Standard streaming ASR` (default)
    - File: `Large model file ASR (Flash)`, `Standard file ASR (Flash)`
 4. Choose a **Language**. 
-5. With a streaming engine, you can toggle **Auto sentence break** (independent of [auto-stop on silence](/en/features/vad)):
-   - **On**: the server splits on silence; each pause triggers a sentence break
-   - **Off**: the server does not split on silence, and audio longer than 60 seconds is force-split
 
 ## Gemini
 
-Gemini is commonly used for file-based recognition and small usage.
+Gemini supports both native multimodal mode and the Transcribe API. The Transcribe API can use file transcription or Live API streaming.
 
 1. Open: https://aistudio.google.com/api-keys
 2. Create and copy a key
-3. Paste it into the Gemini section in BiBi Keyboard
+3. In `Settings → Smart → Speech Recognition Settings`, select **Gemini** and fill in the configuration
 
 ![Gemini API key](/images/getting-started/asr-providers/gemini-api-key.png)
 
 ### Call mode
 
-`Call mode` offers two transcription paths, both non-streaming (audio is uploaded once after recording stops):
+Choose under **Call mode**:
 
-- **Gemini**: multimodal audio understanding with a Gemini model; enable "Reduce thinking" for faster, closer-to-verbatim results.
-- **Transcribe**: the dedicated Gemini Transcribe API, sending the audio inline in a single request. The default model is `gemini-3.5-transcribe`. Extra options:
-  - **Recognition language**: Automatic, Mandarin Chinese, Traditional Cantonese, US English, Japanese, Korean, or a custom BCP-47 code
-  - **Smart transcription**: when enabled, removes fillers, resolves speech corrections, and restructures formatting (may change the verbatim content); when disabled, keeps verbatim transcription including fillers, repetitions, and false starts
+- **Gemini native multimodal**: uses a Gemini multimodal model for non-streaming transcription. Fill in the Endpoint, API key, recognition model (default `gemini-2.5-flash`), and optional prompt; enabling **Minimal thinking** produces faster, more literal output.
+- **Transcribe API**: uses the dedicated Gemini Transcribe interface and supports both non-streaming and streaming models:
+  - **Recognition model**: choose from `gemini-3.5-transcribe` (default, non-streaming), `gemini-transcribe-1` (non-streaming), `gemini-3.5-transcribe-live` (streaming), `gemini-transcribe-live-1` (streaming), or enter a custom model ID. When using a custom model, toggle the **Live API** switch based on whether that model supports streaming.
+  - **Recognition language**: pick one or more common languages or enter custom language codes; leave it empty for automatic detection.
+  - **Smart polish**: when enabled, removes fillers, fixes speech corrections, and tidies formatting (which may adjust exact wording); when disabled, keeps transcription closer to verbatim.
 
 ## MiMo (Xiaomi) {#mimo-xiaomi}
 
@@ -252,16 +251,13 @@ In Soniox settings, choose the endpoint detection behavior under "Recognition mo
 
 ## StepAudio {#stepaudio}
 
-StepAudio is StepFun's online ASR service. In BiBi Keyboard it is currently used in non-streaming mode.
+StepAudio is StepFun's online ASR service and supports both non-streaming and streaming recognition.
 
 1. Open the [StepFun console](https://platform.stepfun.com/), go to its API key page, and create a key
 2. In `Settings → Smart → Speech Recognition Settings`, select **StepAudio**
-3. Choose an endpoint preset:
-   - Pay-as-you-go
-   - Coding Plan
-   - Custom
+3. Choose an endpoint preset (**Pay-as-you-go**, **Coding Plan**, or **Custom**). When using Custom, provide both the non-streaming endpoint and the `wss://` streaming endpoint
 4. Paste the `StepFun API Key` for the current endpoint. API keys are stored separately per endpoint preset, so re-check it after switching endpoints
-5. Choose the model (`stepaudio-2.5-asr`, `stepaudio-3-asr-max`, or a custom model ID), language (Chinese / English / Auto), and enable ITN if needed
+5. Choose a model (`stepaudio-2.5-asr` is the default non-streaming model, alongside `stepaudio-3-asr-max`, streaming `stepaudio-2.5-asr-stream`, or a custom model ID), then select the language and whether to enable ITN
 
 ## Zhipu GLM {#zhipu-glm}
 

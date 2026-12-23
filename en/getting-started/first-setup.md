@@ -24,13 +24,13 @@ On the settings home, the **One-click Setup** row's subtitle shows basic-setup p
 
 ## Choose an ASR Provider
 
-BiBi Keyboard supports many ASR providers, including cloud services and local models. For the first setup, these are recommended:
+BiBi Keyboard comes with multiple built-in cloud and on-device ASR providers, and you can install additional extension plugins from **Provider Management** and **Plugin Market** under `Settings → Smart → Speech Recognition Settings`. If this is your first time, we recommend starting with one of the following options:
 
 ### Recommended Options
 
 | Provider         | Type  | Free/Pricing                         | Pros                                                  | Best for |
 | ---------------- | ----- | ------------------------------------ | ----------------------------------------------------- | -------- |
-| **SiliconFlow**  | Cloud | built-in free ASR/LLM service         | no extra config; 5 built-in free recognition models (SenseVoiceSmall etc.) | New users |
+| **SiliconFlow**  | Cloud | built-in free ASR/LLM service         | no extra config; built-in free recognition model SenseVoiceSmall | New users |
 | **Volcengine**   | Cloud | usually includes free quota for new users (see console) | streaming transcription with real-time output          | Low-latency experience |
 | **SenseVoice**   | Local | fully offline, no API cost            | offline + privacy; supports pseudo-streaming preview   | Privacy-first |
 
@@ -38,7 +38,7 @@ BiBi Keyboard supports many ASR providers, including cloud services and local mo
 If this is your first time, start with **SiliconFlow**. The app enables the built-in free ASR/LLM by default, so you can try it without signup or API keys.
 :::
 
-For other providers (Volcengine, Alibaba Qianwen, Soniox, Gemini, ElevenLabs, OpenAI, StepAudio, Zhipu, and local models), see [ASR Provider Setup](/en/getting-started/asr-providers).
+For other providers (Volcengine, Alibaba Qianwen, Tencent Cloud, Soniox, Gemini, ElevenLabs, OpenAI, StepAudio, Zhipu, and local models), see [ASR Provider Setup](/en/getting-started/asr-providers). For managing extension providers, see [Plugins & Plugin Market](/en/features/plugins).
 
 ::: tip Provider grouping
 In ASR and AI post-processing settings, providers are grouped by "configured" and "not configured". Providers with valid keys or installed local models appear first, making daily switching easier.
@@ -142,6 +142,10 @@ When "Stop when speech ends" is selected, the app stops recording automatically 
    - **Medium** (default)
    - **Large**
 3. Adjust bottom padding if needed
+
+### App UI appearance
+
+Under `Settings → Input → UI Settings → App UI`, you can switch between the Miuix and Material UI styles and adjust options such as interface scale, top bar blur, and back gestures.
 
 ### Change the app icon
 

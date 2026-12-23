@@ -26,7 +26,7 @@ BiBi Keyboard ships with **SiliconFlow free service**. No API key is required:
 ::: tip About the free service
 
 - Has a free quota (see SiliconFlow website for details)
-- Example models: Qwen/Qwen3-8B, THUDM/GLM-4-9B, etc.
+- Example models: Qwen/Qwen3-8B, deepseek-ai/DeepSeek-V4.1-Flash, etc.
 - If you need other models, register on SiliconFlow and use your own API key
   :::
 
@@ -39,7 +39,7 @@ Example with DeepSeek:
 3. In `Settings → Intelligence → AI Feature Settings`:
    - Vendor: **DEEPSEEK**
    - API key: paste your key
-   - Model: e.g. `deepseek-v4-flash`
+   - Model: e.g. the default `deepseek-flash`
    - Temperature: default `1.0`
 4. Save and test
 
@@ -51,7 +51,7 @@ For any OpenAI-compatible API:
 2. Fill in:
    - **Endpoint**: e.g. `https://your-api.com/v1`
    - **API key**
-   - **Model**: e.g. `gpt-5-luna`
+   - **Model**: e.g. `gpt-6-luna`
    - **Temperature**: default `1.0`
 3. Save and test
 
@@ -304,7 +304,7 @@ When choosing an LLM provider in settings, configured/available providers are gr
 | **OHMYGPT**                    | https://x.dogenet.win/i/CXuHm49s                 |
 | **CUSTOM**                     | -                                                |
 
-In `Settings → Intelligence → AI Feature Settings`, you can tap "Fetch model list" to query available models from your provider and add commonly used ones into the in-app dropdown.
+In `Settings → Intelligence → AI Feature Settings`, you can tap "Fetch model list" to query available models from your provider and add commonly used ones into the in-app dropdown, or enter a custom model ID directly.
 
 During the LLM test, you can cancel the current request at any time to quickly adjust settings and retry. A successful test shows a timing breakdown so you can see where time is spent:
 
@@ -331,11 +331,11 @@ AI Assistant can automatically match preset modes by wake word and keywords, the
 - **Customizable**: wake words, keywords, and prompt rules for each mode are all customizable
 ### Per-app Prompts <Badge type="warning" text="Pro" />
 
-Pro can bind a polish prompt to each foreground app: when a selected app (e.g. a chat app or browser) is in the foreground, AI polish after recording automatically applies the prompt preset mapped to that app, so you no longer need to switch prompts by hand.
+Pro can bind a polish prompt to each foreground app: when a selected app (e.g. a chat app or browser) is in the foreground, AI polish after recording automatically applies the prompt preset mapped to that app, while unconfigured apps keep using the global prompt. The configuration page includes **Manage apps**, which opens a multi-select app list so you can add or remove apps in batches and then pick a prompt for each app.
 
 ### Input Field Context <Badge type="warning" text="Pro" />
 
-When recording from the main keyboard, Pro can send text around the cursor as reference for AI post-processing. This helps the model keep continuity, terminology, and tone consistent with the surrounding text. Floating-ball recordings can also use this context when IME Bridge is enabled.
+Pro can send text around the cursor as reference for AI post-processing when recording from the main keyboard, a linked modified IME, or the floating ball inserted through Accessibility or IME Bridge. The context is captured at recording start. Password, email, URL, phone, and other sensitive fields are skipped.
 
 When "AI polishing preset selection" is active, the classification model also takes surrounding input context into account, making preset routing even more accurate to the current context.
 
@@ -344,7 +344,7 @@ Input field context is sent only as reference for AI post-processing and preset 
 :::
 ### Hotword Enhancement <Badge type="warning" text="Pro" />
 
-With "Inject hotwords into recognition engines" enabled, Pro hotwords can participate before recognition according to provider support. You can independently enable "Replace similar words after recognition" for a phoneme-similarity fallback.
+With "Inject hotwords into recognition engines" enabled, Pro hotwords participate before recognition according to provider support (including Gemini Transcribe Live and StepAudio streaming). You can independently enable "Replace similar words after recognition" for a phoneme-similarity fallback.
 The target word always acts as one alias, and you can add two more aliases; the target word and aliases all participate in phoneme matching, then matches are replaced with the target word.
 
 Example: target word `音素` can have aliases `因素` and `严肃`; if the transcript contains `因素`, it is replaced with `音素`. You can also set the target word to `xxxx@qq.com` and alias to `primary email` for shortcut phrase input.

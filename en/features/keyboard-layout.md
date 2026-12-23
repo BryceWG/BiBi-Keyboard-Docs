@@ -51,9 +51,10 @@ Path: `Settings → Input → UI Settings → Keyboard UI → Custom keyboard la
 
 Editor capabilities:
 
-- **Three panels edited separately**: Main, AI edit, and Recording (the recording panel contains the "Swipe Left Cancel" and "Swipe Right Send" gesture blocks)
-- **Adjustable rows/columns**: 7 columns × 4 rows by default
-- **Block resizing**: most blocks support several size combinations
+- **Independent panels and grids**: edit the Main, AI edit, and Recording panels separately, with independent column and row counts for each panel (default 7 × 4; the Recording panel includes "Swipe Left Cancel", "Swipe Right Send", and the default "Lock recording")
+- **Half-cell resizing**: resize keys in half-cell increments to fit your preferred layout
+- **Keep keys when shrinking**: keys that no longer fit after shrinking the grid stay under "Keys outside the grid" so you can place them back later
+- **Layout validation**: checks for missing required buttons, overlaps, or out-of-bounds keys before saving
 - **Reset**: restore the default layout any time
 - **JSON import/export**: copy your layout JSON to share it, or import a layout shared by others
 
@@ -80,7 +81,7 @@ When trying it for the first time, change only a few blocks before doing a full 
 | Recording mode | quickly switch between press-and-hold and tap-to-toggle recording |
 | Translation toggle | toggle the global translation switch |
 | Convert to Traditional (Pro) | toggle "Convert recognition result to Traditional" |
-| Audio ducking | quickly enable/disable "Audio ducking during recording"; a toast confirms the new state (see [Recording Modes](./recording-modes.md#audio-ducking-during-recording)) |
+| Audio ducking | quickly enable/disable "Audio ducking during recording"; a toast confirms the new state |
 | Floating keyboard | toggle the floating keyboard window |
 | Auto enter after input | toggle automatic sending; when on, every recognition (and optional AI post-processing) finishes with an automatic Enter/send action. You can also enable it under `Settings → Input → Input Settings → Input Behavior → Auto enter after input`; to send only one result, leave it off and swipe right on the microphone while recording |
 | Move Left / Right | move by one character; long-press to repeat |
@@ -94,7 +95,7 @@ When trying it for the first time, change only a few blocks before doing a full 
 | ----- | ------------ |
 | Main | Microphone, Status, AI Edit, AI Polish, Clipboard, Backspace, Settings, Switch polish prompt, Switch input method, Enter, Number pad, the two punctuation keys (shown as "Custom keys 2/3" in the editor), Space, Switch ASR provider |
 | AI edit | AI info, Microphone, Back to main keyboard, Apply preset prompt, Select all, Backspace, Move cursor left/right, Copy, Paste, Number pad, Toggle selection mode, Space, Move to start/end |
-| Recording | Swipe Left Cancel, Swipe Right Send |
+| Recording | Swipe Left Cancel, Swipe Right Send, Lock recording |
 
 If an action is stateful (e.g. Selection Mode, Auto-stop on silence, or Keep screen on while recording), the icon reflects the current state (highlighted/dimmed or switching to a filled icon).
 
