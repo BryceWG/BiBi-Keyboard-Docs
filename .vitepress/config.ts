@@ -198,6 +198,7 @@ export default withMermaid(defineConfig({
             collapsed: false,
             items: [
               { text: '外部调用与联动', link: '/advanced/aidl-integration' },
+              { text: '远程语音服务与 API', link: '/advanced/remote-asr-server' },
               { text: 'IME Bridge 模块', link: '/advanced/ime-bridge' },
               { text: '剪贴板同步', link: '/advanced/clipboard-sync' },
               { text: '识别历史与诊断', link: '/advanced/diagnostics' },
@@ -297,6 +298,7 @@ export default withMermaid(defineConfig({
             collapsed: false,
             items: [
               { text: 'External Integrations', link: '/en/advanced/aidl-integration' },
+              { text: 'Remote Speech Service & API', link: '/en/advanced/remote-asr-server' },
               { text: 'IME Bridge Module', link: '/en/advanced/ime-bridge' },
               { text: 'Clipboard Sync', link: '/en/advanced/clipboard-sync' },
               { text: 'History & Diagnostics', link: '/en/advanced/diagnostics' },

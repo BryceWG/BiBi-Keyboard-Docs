@@ -276,6 +276,8 @@ Recognition History also links to [API Log and Recording Test](/en/advanced/diag
 
 In addition to using BiBi Keyboard or the floating ball directly, other apps can invoke BiBi Keyboard through Android's standard speech recognition interfaces (`SpeechRecognizer` and `RecognizerIntent`) or through external IME linking. All of these entry points follow your active ASR provider and AI post-processing settings. See [External Integrations → System Speech Recognition](/en/advanced/aidl-integration#system-speech-recognition).
 
+You can also enable the [Remote Speech Service & API](/en/advanced/remote-asr-server) to use BiBi Keyboard as a standard speech recognition service channel that external tools, clients, or scripts supporting the OpenAI-compatible API or BiBi streaming protocol can connect to directly.
+
 ## Related
 
 - [Floating Ball](./floating-ball.md) - voice input anywhere

@@ -22,7 +22,7 @@ The module runs inside selected third-party keyboard processes and requires LSPo
 | Keyboard visibility | ✅ | ✅ | Reports IME panel visibility without relying only on Accessibility detection |
 | In-IME recording | ✅ | ✅ | Hold the bridge area at the bottom of a third-party keyboard and release to send audio to BiBi Keyboard |
 | Privileged clipboard R/W | ✅ | ✅* | Reads/writes the system clipboard inside the target IME process so SyncClipboard can work outside BiBi’s own keyboard; credentials and HTTP stay in BiBi |
-| Input-field context | ❌ | ✅ | Provides cursor-adjacent text to AI post-processing when the related option is enabled |
+| Input-field context | ✅ | ✅ | Provides cursor-adjacent text to AI post-processing when the related option is enabled |
 
 \* Both OSS and Pro require module 0.2.4 or newer with `supports_clipboard` advertised.
 
@@ -127,16 +127,16 @@ After installing the module, open **BiBi IME Bridge** from the app list:
 
 Reopen the target keyboard after changing these values. Some LSPosed/LSPatch environments may prevent the hooked process from reading custom values; the module then safely uses its defaults.
 
-## Pro: Input-field context <Badge type="warning" text="Pro" />
+## Input-field context
 
-When Pro's AI post-processing “Input-field context” option is enabled, the floating ball can use IME Bridge to obtain text near the cursor so the LLM can better understand continuity, terminology, and tone; floating-ball insertion through Accessibility supports the same context assistance.
+With AI post-processing and the "Use input field context" option enabled, the floating ball can use IME Bridge to obtain text near the cursor so the LLM can better understand continuity, terminology, and tone; floating-ball insertion through Accessibility supports the same context assistance.
 
 - Requested only when both input-field context and AI post-processing are enabled
 - Used only as reference, not as the transcript being processed
 - Refused for password and other sensitive fields
 - API logs record result status and character counts, not context content
 
-See [Pro Features](/en/pro/features#input-field-context) for details.
+See [AI Post-processing](/en/features/ai-postprocess#input-field-context) for details.
 
 ## Pro: Learn hotwords from corrections <Badge type="warning" text="Pro" />
 
@@ -170,7 +170,7 @@ If the cause is still unclear, open `Settings Home → Recognition History`, tap
 
 - Xposed modules have powerful access; use minimal scope and APKs from the official repository
 - Normal text insertion does not read existing text from the input field
-- Pro input context reads limited cursor-adjacent text only when explicitly enabled and fails closed for sensitive fields
+- Input field context reads limited cursor-adjacent text only when explicitly enabled and fails closed for sensitive fields
 - In-IME recording captures audio in the target IME process and sends it to BiBi Keyboard; an online ASR provider may then upload it under that provider's rules
 - The module does not independently store/transcribe audio or run AI post-processing
 

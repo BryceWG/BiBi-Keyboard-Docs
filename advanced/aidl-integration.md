@@ -8,6 +8,8 @@ description: "让其他输入法和应用调用说点啥的语音识别：小企
 
 所有外部调用都会沿用说点啥当前配置的语音识别供应商、备用引擎和 AI 后处理设置，调用方无法覆盖应用内配置。
 
+如果你希望直接把说点啥作为一个通用的语音识别服务渠道，通过 OpenAI 兼容 HTTP 或 BiBi 流式 WebSocket 接口接入桌面语音工具、自定义客户端或脚本，请参见[远程语音服务与 API](/advanced/remote-asr-server)。
+
 ## 外部输入法联动
 
 说点啥提供标准 AIDL 服务及兼容插件协议，允许第三方输入法直接调用说点啥进行语音输入。目前支持四类输入法：
@@ -67,7 +69,7 @@ sequenceDiagram
 ### 更多外部联动能力
 
 - **剪贴板同步**：最新版修改版 Fcitx5 / Trime 可在各自的剪贴板设置中启用「说点啥粘贴板同步」。说点啥本体也必须已启用并配置剪贴板同步，详见[剪贴板同步](/advanced/clipboard-sync#修改版-fcitx5-trime-配置)。
-- **Pro 输入框上下文**：当 Pro 开启「使用输入框上下文辅助」时，修改版输入法会按服务端要求提供光标附近的受限文本，供 AI 后处理参考。
+- **输入框上下文**：开启「使用输入框上下文辅助」后，修改版输入法会按服务端要求提供光标附近的受限文本，供 AI 后处理参考。
 - **Pro 从纠正中学习热词**：当 Pro 开启此功能时，修改版输入法会在语音上屏后短暂观察用户修正，并回报同一输入框中的最终改动。密码、邮箱、网址、电话输入框不会参与。
 
 ::: tip 与悬浮球输入法桥接的区别
@@ -135,8 +137,8 @@ flowchart TD
 | `startPcmSession` | `FIRST_CALL_TRANSACTION + 6` | 推送 PCM 模式会话       |
 | `writePcm`        | `FIRST_CALL_TRANSACTION + 7` | 推送一帧 PCM 音频数据   |
 | `finishPcm`       | `FIRST_CALL_TRANSACTION + 8` | 结束 PCM 推送并进入处理 |
-| `getInputRequirements` | `FIRST_CALL_TRANSACTION + 9` | 查询可选输入信息（Pro 扩展） |
-| `setInputContext` | `FIRST_CALL_TRANSACTION + 10` | 提交受限光标上下文（Pro 扩展） |
+| `getInputRequirements` | `FIRST_CALL_TRANSACTION + 9` | 查询可选输入信息（输入上下文 / 纠正观察） |
+| `setInputContext` | `FIRST_CALL_TRANSACTION + 10` | 提交受限光标上下文 |
 | `reportEdit`      | `FIRST_CALL_TRANSACTION + 11` | 回报语音结果修正（Pro 扩展） |
 
 对应 AIDL 方法签名：
@@ -224,7 +226,7 @@ fun onAmplitude(sessionId: Int, amplitude: Float)
 - 建议发送 `PCM16LE / 16000Hz / mono`，推荐 200ms 一包；服务端当前不强校验采样率与通道，但不匹配可能导致部分引擎效果异常。
 - `finishPcm(sessionId)` 等价于 `stopSession(sessionId)`，表示音频输入结束，等待最终结果。
 
-#### 可选输入上下文与修正回报（Pro 4.3.0+）
+#### 可选输入上下文与修正回报
 
 客户端应在会话启动后调用 `getInputRequirements(sessionId)`，按位判断服务端是否需要附加信息：
 
@@ -238,7 +240,7 @@ fun onAmplitude(sessionId: Int, amplitude: Float)
 若 bit 1 生效，客户端可在最终结果上屏后短暂观察同一输入目标，并通过 `reportEdit(...)` 回报结算快照。服务端只接受同一调用 UID、会话和输入目标的有效回报；学习票据约 90 秒后失效。
 
 ::: warning 向后兼容
-这三个事务是 Pro 扩展。客户端必须把未知事务或返回 `0` 视为“不需要附加信息”，继续原有 ASR 流程；不要因旧版服务不支持它们而中止录音。
+这些事务为可选扩展：开源版与 Pro 版均支持输入上下文（bit 0），修正回报（bit 1）仍为 Pro 扩展。客户端必须把未知事务或返回 `0` 视为“不需要附加信息”，继续原有 ASR 流程；不要因旧版服务不支持它们而中止录音。
 :::
 
 #### stopSession / cancelSession

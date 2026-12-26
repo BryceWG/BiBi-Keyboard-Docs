@@ -275,6 +275,8 @@ FireRedASR V2 支持使用额外的「通用标点模型」为离线识别结果
 
 除了使用说点啥键盘和悬浮球，其他应用也可以通过 Android 原生系统语音识别接口（`SpeechRecognizer` 和 `RecognizerIntent`）或外部输入法联动直接调用说点啥完成语音识别，并且全部沿用应用当前的识别供应商和 AI 后处理设置。详见[外部调用与联动](/advanced/aidl-integration#系统语音识别接口)。
 
+你还可以开启[远程语音服务与 API](/advanced/remote-asr-server)，把说点啥作为一个标准的语音识别服务渠道，供支持 OpenAI 兼容接口或 BiBi 流式协议的外部工具、客户端或脚本直接接入。
+
 ## 相关功能
 
 - [悬浮球功能](./floating-ball.md) - 在任意应用使用语音输入

@@ -36,13 +36,11 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 |              | Remove trailing punctuation and emoji       | ✅  | ✅  |
 |              | AI editing (including native mode)          | ✅  | ✅  |
 |              | Translation (Foxlet offline / online services) | ✅ | ✅ |
-|              | AI post-processing input context            | ❌  | ✅  |
 |              | AI Assistant (voice commands)               | ❌  | ✅  |
 |              | Global undo                                 | ✅  | ✅  |
 |              | Traditional Chinese conversion              | ❌  | ✅  |
 |              | Regex post-processing and order             | ❌  | ✅  |
-| **Advanced** | App-specific Prompt                         | ❌  | ✅  |
-|              | Hotword management, post-recognition similar-word replacement, and automatic learning | ❌  | ✅  |
+| **Advanced** | Hotword management, post-recognition similar-word replacement, and automatic learning | ❌  | ✅  |
 |              | Speech presets                              | ✅  | ✅  |
 |              | Custom punctuation keys                     | ✅  | ✅  |
 |              | Visual keyboard layout editor               | ✅  | ✅  |
@@ -59,6 +57,10 @@ BiBi Keyboard provides two editions: OSS and Pro. This page compares feature dif
 |              | Haptic feedback                             | ✅  | ✅  |
 |              | Multi-language support                      | ✅  | ✅  |
 |              | Fully open-source code                      | ✅  | ❌  |
+
+::: info Included in both editions
+Input field context and App-Specific Prompt are supported in both the OSS and Pro editions. See [AI Post-processing](/en/features/ai-postprocess) for details.
+:::
 
 ::: info Pro hotwords support details
 Pro hotwords cover multiple online ASR providers (including Gemini Transcribe, StepAudio streaming, and Tencent Cloud hotword tables) as well as selected local engines such as Qwen3-ASR and FunASR Nano. Post-recognition similar-word replacement works with all models.

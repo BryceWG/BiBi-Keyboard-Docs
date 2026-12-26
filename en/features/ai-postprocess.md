@@ -316,6 +316,48 @@ During the LLM test, you can cancel the current request at any time to quickly a
 For **CUSTOM** providers, if your backend has a default model, the model field can be left empty. If the test call fails, fill in the required model name as your provider expects.
 :::
 
+## App-Specific Prompt
+
+App-Specific Prompt is built into both the OSS and Pro editions: bind different AI polish prompt presets per app—for example, use "General post-process" in chat apps, "Basic polishing" in notes, and "Extract to-dos" in task tools. Unconfigured apps keep using the global prompt (or auto preset selection when enabled).
+
+### Setup
+
+Entry: **App-Specific Prompt** under `Settings → Intelligence → AI Feature Settings` (AI Settings → App-Specific Prompt).
+
+1. Enable "Enable app-specific prompt"
+2. Tap **Manage apps** to open the multi-select list, batch select apps to add or remove, and save
+3. Tap an app in the configured list to pick a prompt preset
+
+Detecting the foreground app on the phone requires enabling BiBi Keyboard's accessibility service, which is used only to identify the current app for automatic prompt switching and does not read chat content or other screen text.
+
+### Remote speech service and desktop app IDs
+
+Sessions from the [remote speech service](/en/advanced/remote-asr-server) can match App-Specific Prompt mappings through `start.context.app`: `id` is matched case-insensitively against configured app IDs or package names first, and if nothing matches, `name` is matched against configured display names or package names.
+
+For desktop apps that use BiBi Keyboard through the remote speech service (for example `com.apple.Notes` or `com.microsoft.VSCode`), open the **App-Specific Prompt** page and tap **Add desktop app ID**. In the dialog, enter the app ID and an optional display name, and pick the corresponding polish prompt directly; you can still change the prompt later by tapping the app in the configured list. Matching remote `context.app` requests does not require the Android accessibility service.
+
+## Input Field Context
+
+Input field context is built into both the OSS and Pro editions: at recording start, text around the cursor is captured as reference for automatic preset selection and final AI polish, helping the model keep continuity, terminology, and tone consistent. It supports:
+
+- Main keyboard recording
+- Linked modified Fcitx5 / Trime and similar IMEs (limited context via AIDL)
+- Floating-ball recording through Accessibility or IME Bridge (IME Bridge requires a recent module version that supports reading context; see [IME Bridge Module](/en/advanced/ime-bridge))
+- Remote speech service (`before` / `after` / `selected` in `start.context.text`)
+
+### Setup
+
+Entry: **Use input field context** under `Settings → Intelligence → AI Feature Settings` (AI Settings → Use input field context).
+
+1. Enable "Use input field context"
+2. Record normally with AI polish enabled from the desired entry point; for the floating ball, make sure Accessibility or the "IME Hook module" is enabled; for the remote speech service, enable AI polish and "Use input field context" on the phone
+
+When "AI polishing preset selection" is also enabled, the classification model references the input context to choose the most suitable prompt preset.
+
+::: warning Privacy
+This sends limited text near the cursor to the selected LLM provider as reference. Password, email, URL, phone, and other sensitive fields are skipped; for the remote speech service, the context is supplied by the client via `start.context.text`. Enable it only when you trust the provider and the current content is appropriate to send; the final AI output should still contain only the processed text for the current ASR result.
+:::
+
 ## Pro Features
 
 The following features are only available in the Pro edition.
@@ -329,19 +371,7 @@ AI Assistant can automatically match preset modes by wake word and keywords, the
 - **Keyword matching**: selects the most suitable mode based on preset keywords
 - **Fuzzy matching**: supports fuzzy matching for wake words and preset keywords, so natural spoken variants can still trigger
 - **Customizable**: wake words, keywords, and prompt rules for each mode are all customizable
-### Per-app Prompts <Badge type="warning" text="Pro" />
 
-Pro can bind a polish prompt to each foreground app: when a selected app (e.g. a chat app or browser) is in the foreground, AI polish after recording automatically applies the prompt preset mapped to that app, while unconfigured apps keep using the global prompt. The configuration page includes **Manage apps**, which opens a multi-select app list so you can add or remove apps in batches and then pick a prompt for each app.
-
-### Input Field Context <Badge type="warning" text="Pro" />
-
-Pro can send text around the cursor as reference for AI post-processing when recording from the main keyboard, a linked modified IME, or the floating ball inserted through Accessibility or IME Bridge. The context is captured at recording start. Password, email, URL, phone, and other sensitive fields are skipped.
-
-When "AI polishing preset selection" is active, the classification model also takes surrounding input context into account, making preset routing even more accurate to the current context.
-
-::: warning Privacy
-Input field context is sent only as reference for AI post-processing and preset selection. Enable it only when you trust the selected LLM provider. The final AI output should still contain only the processed text for the current ASR result.
-:::
 ### Hotword Enhancement <Badge type="warning" text="Pro" />
 
 With "Inject hotwords into recognition engines" enabled, Pro hotwords participate before recognition according to provider support (including Gemini Transcribe Live and StepAudio streaming). You can independently enable "Replace similar words after recognition" for a phoneme-similarity fallback.

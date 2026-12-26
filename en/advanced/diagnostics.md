@@ -20,7 +20,7 @@ You can also open history quickly inside the keyboard: add the "Recognition hist
 
 ### What you can inspect
 
-- **Source**: keyboard input, floating ball input, external input (external IME linking, IME Bridge, system speech recognition, etc.)
+- **Source**: keyboard input, floating ball input, external input (external IME linking, IME Bridge, system speech recognition, etc.), remote call (remote speech service)
 - **Provider**: the ASR engine used for that recognition
 - **Transcript**: the resulting text
 - **Timing**: total time, ASR time, and AI post-processing time when available

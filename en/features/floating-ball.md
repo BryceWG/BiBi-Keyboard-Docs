@@ -281,9 +281,9 @@ In Pro, continuous speaking mode can also run from the floating ball. When enabl
 
 This is useful when you want continuous dictation in the current app without switching to the BiBi Keyboard panel. It keeps the microphone listening longer than normal recording, so battery usage is higher; in noisy environments, switch back to normal recording mode. Toggle it from the floating ball menu.
 
-### Input field context <Badge type="warning" text="Pro" />
+### Input field context
 
-When Pro's "Use input field context" is enabled, floating-ball recordings inserted through Accessibility or IME Bridge capture text near the cursor at recording start as reference for automatic preset selection and final AI polish; password and other sensitive fields are skipped. See [Input Field Context](/en/pro/features#input-field-context) for setup and privacy details.
+When "Use input field context" is enabled, floating-ball recordings inserted through Accessibility or IME Bridge capture text near the cursor at recording start as reference for automatic preset selection and final AI polish; password and other sensitive fields are skipped. See [Input Field Context](/en/features/ai-postprocess#input-field-context) for setup and privacy details.
 
 ## Common issues
 

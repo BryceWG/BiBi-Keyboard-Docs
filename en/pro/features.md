@@ -1,5 +1,5 @@
 ---
-description: "What BiBi Keyboard Pro adds: hotwords, continuous speaking mode, input field context, offline Traditional Chinese conversion, regex post-processing, app-specific prompts, AI assistant and more"
+description: "BiBi Keyboard Pro adds hotword management and learning, continuous speaking mode, offline Traditional Chinese conversion, regex post-processing, AI assistant and more"
 ---
 
 # Pro Features
@@ -14,13 +14,11 @@ Pro includes these exclusive features, grouped in four categories that match the
 
 - **Hotwords management**: provider-aware hotword adaptation (inject into engine, post-recognition similar-word replacement, polish prompt injection) to improve recognition for proper nouns
 - **Continuous speaking mode**: auto start/stop recording for hands-free multi-segment dictation
-- **Input field context**: AI post-processing and preset auto-selection can reference text near the cursor captured at recording start from the main keyboard, linked IMEs, and floating-ball recordings for better continuity and context-aware routing
 
 **Text processing**
 
 - **Offline Traditional Chinese conversion**: convert results to Traditional Chinese automatically, with a keyboard toggle and a one-time conversion key while recording
 - **Regex post-processing**: apply regex rules for text post-processing
-- **App-specific prompts**: automatically switch AI prompt preset by foreground app, with batch app management
 - **AI Assistant**: trigger voice commands with wake words, preset keywords, and an independent model
 
 **Personalization**
@@ -31,6 +29,10 @@ Pro includes these exclusive features, grouped in four categories that match the
 **Data**
 
 - **WebDAV auto backup**: scheduled cloud backup across devices (see [Backup and Sync](/en/advanced/backup-restore))
+
+::: info Also built into OSS
+Input field context and App-Specific Prompt are supported in both the OSS and Pro editions. See [AI Post-processing](/en/features/ai-postprocess) for details.
+:::
 
 ## Hotwords Management <Badge type="warning" text="Pro" />
 
@@ -196,30 +198,6 @@ The floating ball also supports continuous speaking mode, which is useful for di
 - It may take a word or two to detect speech and start recording; try to use locally captured pre-trigger audio to reduce dropped beginnings.
   :::
 
-## Input Field Context <Badge type="warning" text="Pro" />
-
-Pro can capture text near the cursor at recording start as reference for automatic preset selection and final AI polish, helping the model keep continuity, terminology, and tone consistent. It supports:
-
-- Main keyboard recording
-- Linked modified Fcitx5 / Trime and similar IMEs (limited context via AIDL)
-- Floating-ball recording, whether inserted through Accessibility or IME Bridge
-
-With the **IME Hook module** enabled, the floating ball can obtain context through IME Bridge; without it, Accessibility-based floating-ball recording still captures context when recording starts. See [IME Bridge Module](/en/advanced/ime-bridge#pro-input-field-context) for setup and privacy boundaries.
-
-### How to use
-
-1. Open `Settings → Smart → AI Feature Settings`
-2. Enable `Use input field context (Pro)`
-3. Record normally with AI post-processing enabled from the desired entry point; for the floating ball, make sure Accessibility or the IME Hook module is enabled
-
-::: warning Privacy
-This sends nearby input-field text to the selected LLM provider as reference. Password, email, URL, phone, and other sensitive fields are skipped. Enable it only when you trust that provider and the current content is appropriate to send.
-:::
-
-### Scope
-
-Beyond AI post-processing on the entry points above, MiMo multimodal ASR can also use Pro context information to improve proper nouns and domain terms. In addition, when "AI polishing preset selection" is enabled, the classification model references the same input context to choose the most suitable prompt preset.
-
 ## Offline Traditional Chinese Conversion <Badge type="warning" text="Pro" />
 
 Automatically converts Simplified Chinese transcripts to Traditional Chinese.
@@ -271,24 +249,6 @@ Apply regex rules to recognition results for advanced text transformations.
 
 ::: tip Note
 By default, regex post-processing runs after AI post-processing. If you enable "Run regex before AI post-processing", the regex-processed text becomes the AI input, which is useful when you want to clean fixed noise before asking AI to rewrite it.
-:::
-
-## App-specific Prompt <Badge type="warning" text="Pro" />
-
-> This feature is only available in Pro
-
-Assign different AI post-processing prompt presets per app. Example: use "General post-process" for chat apps, "Basic polishing" for notes, and "Extract to-dos" for task tools.
-
-### How to use
-
-1. Open `Settings → Smart → AI Feature Settings`
-2. Tap "App-specific Prompt (Pro)"
-3. Enable "App-specific Prompt"
-4. Tap **Manage apps** to open the multi-select app list, batch select apps to add or remove, and save
-5. Pick a prompt preset for each configured app in the list; unconfigured apps keep using the global prompt
-
-::: warning Notes
-This requires enabling BiBi Keyboard’s accessibility service to detect the foreground app. It does not read your chat content or screen text.
 :::
 
 ## AI Assistant <Badge type="warning" text="Pro" />

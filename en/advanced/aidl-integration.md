@@ -8,6 +8,8 @@ In addition to using BiBi Keyboard or the floating ball directly, other keyboard
 
 All external entry points follow your active ASR provider, backup engine, and AI post-processing settings in BiBi Keyboard; callers cannot override your in-app configuration.
 
+If you want to use BiBi Keyboard directly as a general-purpose speech recognition service channel for desktop voice tools, custom clients, or scripts via OpenAI-compatible HTTP or BiBi streaming WebSocket, see [Remote Speech Service & API](/en/advanced/remote-asr-server).
+
 ## External IME Linking
 
 BiBi Keyboard exposes an AIDL service and a compatible voice-plugin protocol so third-party IMEs can trigger speech recognition directly. Four IMEs are currently supported:
@@ -67,7 +69,7 @@ All IME linking methods share a single prerequisite switch and do not require th
 ### More external linking capabilities
 
 - **Clipboard sync**: the latest modified Fcitx5 / Trime can enable “BiBi Keyboard clipboard sync” in their clipboard settings. Clipboard sync must also be configured and enabled in BiBi Keyboard; see [Clipboard Sync](/en/advanced/clipboard-sync#modified-fcitx5-trime-setup).
-- **Pro input-field context**: when Pro's input-field context option is enabled, the modified IME supplies limited cursor-adjacent text when requested for AI post-processing.
+- **Input-field context**: when "Use input field context" is enabled, the modified IME supplies limited cursor-adjacent text when requested for AI post-processing.
 - **Pro learn hotwords from corrections**: when enabled in Pro, the modified IME briefly observes corrections after a voice result is committed and reports the settled edit from the same input field. Password, email, URL, phone fields are excluded.
 
 ::: tip External IME linking vs. floating-ball IME Bridge
@@ -135,8 +137,8 @@ Transaction codes (match AIDL stub):
 | `startPcmSession` | `FIRST_CALL_TRANSACTION + 6` | client-pushed PCM session        |
 | `writePcm`        | `FIRST_CALL_TRANSACTION + 7` | push one PCM frame               |
 | `finishPcm`       | `FIRST_CALL_TRANSACTION + 8` | finish PCM input and process     |
-| `getInputRequirements` | `FIRST_CALL_TRANSACTION + 9` | query optional input data (Pro extension) |
-| `setInputContext` | `FIRST_CALL_TRANSACTION + 10` | attach limited cursor context (Pro extension) |
+| `getInputRequirements` | `FIRST_CALL_TRANSACTION + 9` | query optional input data (input context / correction observation) |
+| `setInputContext` | `FIRST_CALL_TRANSACTION + 10` | attach limited cursor context |
 | `reportEdit`      | `FIRST_CALL_TRANSACTION + 11` | report a correction after dictation (Pro extension) |
 
 AIDL signatures:
@@ -224,7 +226,7 @@ Notes:
 - Recommended format: `PCM16LE / 16000Hz / mono`, around 200ms per frame. The server currently does not strictly validate sample rate/channels, but mismatches may hurt results for some engines.
 - `finishPcm(sessionId)` is equivalent to `stopSession(sessionId)` and indicates end of audio input, waiting for final result.
 
-#### Optional input context and correction reporting (Pro 4.3.0+)
+#### Optional input context and correction reporting
 
 After starting a session, call `getInputRequirements(sessionId)` and inspect its bit mask:
 
@@ -238,7 +240,7 @@ When the result is non-zero, the client may call `setInputContext(...)` with the
 When bit 1 is active, the client may briefly observe the same input target after committing the final result and send the settled snapshot through `reportEdit(...)`. The service accepts only a matching caller UID, session, and editor generation; learning tickets expire after about 90 seconds.
 
 ::: warning Backward compatibility
-These three transactions are Pro extensions. Treat an unknown transaction or a `0` result as “no optional input requested” and continue the original ASR flow. An older service must not make recording fail.
+These transactions are optional extensions: input context (bit 0) is supported in both the OSS and Pro editions, while correction reporting (bit 1) remains a Pro extension. Treat an unknown transaction or a `0` result as “no optional input requested” and continue the original ASR flow. An older service must not make recording fail.
 :::
 
 #### stopSession / cancelSession

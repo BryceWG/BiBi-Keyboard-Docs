@@ -80,7 +80,7 @@ When cloud features are used, data is sent directly to providers you configure, 
 If you opt into the following features, BiBi Keyboard sends relevant text from the current input field directly to the provider you configured:
 
 - Use **AI editing**, the text to be edited is sent along with your voice command to that provider.
-- When **Input field context (Pro)** is enabled, a short snippet around the cursor at recording start is sent with the transcript to your LLM provider for polishing. Password, email, URL, phone, and other sensitive fields are never read.
+- When **Use input field context** is enabled, a short snippet around the cursor at recording start is sent with the transcript to your LLM provider for polishing. Password, email, URL, phone, and other sensitive fields are never read.
 
 Each provider has its own privacy policy and data handling terms.
 
