@@ -195,6 +195,7 @@ export default plugin;
 | `runtime` | 否 | `"js"`（默认）或 `"local_sherpa"` |
 | `name` | 是 | `LocalizedText`（字符串或 `{ default, "zh-CN", "zh-TW", ja, ar }`） |
 | `description` | 否 | `LocalizedText`，展示在插件市场与详情弹窗 |
+| `releaseNotes` | 否 | `LocalizedText`（单语言 ≤ 1000 字符），当前版本简明更新说明，展示在插件市场、详情与更新确认弹窗 |
 | `author` / `homepage` | 否 | 作者名与项目主页 |
 | `version` | 是 | 严格 SemVer，如 `"1.0.0"` |
 | `minApiVersion` | 是 | 当前必须为 `1` |

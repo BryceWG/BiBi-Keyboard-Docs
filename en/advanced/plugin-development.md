@@ -194,6 +194,7 @@ The authoritative TypeScript contract lives in `sdk/plugin.d.ts` and is strictly
 | `runtime` | No | `"js"` (default) or `"local_sherpa"` |
 | `name` | Yes | `LocalizedText` (string or `{ default, "zh-CN", "zh-TW", ja, ar }`) |
 | `description` | No | `LocalizedText` shown in the market and details dialog |
+| `releaseNotes` | No | `LocalizedText` (≤ 1000 chars per locale) summarizing what changed in the current version; shown in the market, details, and update confirmation dialogs |
 | `author` / `homepage` | No | Author name and project URL |
 | `version` | Yes | Strict SemVer, e.g. `"1.0.0"` |
 | `minApiVersion` | Yes | Must currently be `1` |
