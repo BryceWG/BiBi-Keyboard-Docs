@@ -77,6 +77,15 @@ If a third-party voice tool or client supports an OpenAI-compatible transcriptio
 
 For access from other devices or over the public internet, we recommend a networking solution such as Tailscale between the phone and the caller, and selecting the Tailscale address. Avoid exposing the plain HTTP service directly to the public internet.
 
+### Clients Supporting the BiBi WS Protocol
+
+For full capabilities such as streaming previews, cursor context, App-Specific Prompts, and edit feedback, use a client that supports BiBi's native WebSocket protocol:
+
+| Platform | Client | Notes |
+| -------- | ------ | ----- |
+| macOS | [type4me-bibi](https://github.com/BryceWG/type4me-bibi) | Modified macOS desktop client adapted for BiBi Keyboard with native BiBi streaming WebSocket support and full capabilities |
+| Windows | Not available yet | Use any tool supporting OpenAI-compatible transcription endpoints for now; a compatible client will be listed once available |
+
 ### Settings Reference
 
 | Setting | Type | Default | Description |

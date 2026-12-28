@@ -77,6 +77,15 @@ sequenceDiagram
 
 如需从其他设备或公网访问，建议在手机与调用方之间使用 Tailscale 等组网方案，并选择 Tailscale 地址；不建议直接将明文 HTTP 服务暴露到公网。
 
+### 支持 BiBi 自有协议的客户端
+
+如果希望获得流式预览、上下文传递、应用专属 Prompt 与编辑反馈等完整能力，可以使用支持 BiBi 自有 WebSocket 协议的客户端：
+
+| 平台 | 客户端 | 说明 |
+| ---- | ------ | ---- |
+| macOS | [type4me-bibi](https://github.com/BryceWG/type4me-bibi) | 基于开源项目修改适配的 macOS 客户端，原生支持 BiBi 自有流式 WebSocket 协议和完整能力 |
+| Windows | 暂未提供 | 暂可先使用支持 OpenAI 兼容语音接口的工具接入，后续有适配客户端后会再补充 |
+
 ### 配置项一览
 
 | 配置项 | 类型 | 默认值 | 说明 |
