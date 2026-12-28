@@ -308,7 +308,7 @@ Local models are ideal for offline usage and privacy. Each model trades off spee
 - **FunASR Nano**: non-streaming; language selection, native ITN, and MLT Nano multilingual variant
 - **Qwen3-ASR（recommended）**: non-streaming; local 0.6B / 1.7B models, good Chinese recognition, optional rule-based ITN
 - **Parakeet**: non-streaming; V3 for several European languages, V2 for English
-- **GigaAM**: non-streaming; Russian-only, with punctuation
+- **GigaAM**: non-streaming; v3 Russian, v4 Russian and English, with punctuation (and capitalization in v4)
 - **FireRedASR V2**: non-streaming / pseudo-streaming; replaces the old TeleSpeech local engine
 - **X-ASR（recommended）**: local streaming; Chinese/English 480ms model with thread count, unload policy, and optional ITN
 
@@ -371,11 +371,12 @@ In-app download: see [Download in-app](#download-in-app); the ZIP links below ar
 - 0.6B int8 (~806MB): [sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip)
 - 1.7B int8 (~2.0GB): [sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip)
 
-#### GigaAM (non-streaming, Russian) {#gigaam}
+#### GigaAM (non-streaming) {#gigaam}
 
 In-app download: see [Download in-app](#download-in-app); the ZIP links below are for manual import.
 
 - GigaAM v3 Russian: [sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip)
+- GigaAM v4 Russian & English (~236MB): [sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28.zip)
 
 #### Parakeet (non-streaming) {#parakeet}
 

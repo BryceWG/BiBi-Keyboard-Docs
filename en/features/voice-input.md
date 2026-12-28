@@ -67,7 +67,7 @@ BiBi Keyboard supports the ASR providers below, grouped into cloud and local; yo
 | **FunASR Nano**  | ❌        | Unlimited ²                    | Offline recognition with language selection, native ITN, and MLT Nano multilingual variant |
 | **Qwen3-ASR**    | ❌        | Unlimited ²                    | Local 0.6B / 1.7B models, strong Chinese recognition and numeric formatting |
 | **Parakeet**     | ❌        | Unlimited ²                    | Local English / European-language recognition |
-| **GigaAM**       | ❌        | Unlimited ²                    | Russian-only local model |
+| **GigaAM**       | ❌        | Unlimited ²                    | Local Russian model; v4 supports Russian and English |
 | **FireRedASR V2** | Pseudo ¹ | Unlimited ²                    | Replaces the old TeleSpeech local engine |
 | **X-ASR**        | ✅        | Unlimited ²                    | Local streaming recognition with a Chinese/English 480ms model and optional ITN |
 

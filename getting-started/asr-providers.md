@@ -312,7 +312,7 @@ DeepSeek ASR 的 API Key 与 AI 后处理使用的 DeepSeek 凭证分别配置�
 - **FunASR Nano**：非流式；支持语言选择、原生 ITN，并提供 MLT Nano 多语言变体
 - **Qwen3-ASR（推荐）**：非流式；本地 0.6B / 1.7B 模型，中文效果较好
 - **Parakeet**：非流式；V3 适合多种欧洲语言，V2 适合英语
-- **GigaAM**：非流式；俄语专用，含标点
+- **GigaAM**：非流式；v3 俄语，v4 俄语与英语，含标点（v4 含大小写）
 - **FireRedASR V2**：非流式 / 伪流式；替代旧版 TeleSpeech，支持中英本地识别
 - **X-ASR（推荐）**：本地流式；中英 480ms 模型，支持线程数、模型卸载策略与可选 ITN
 
@@ -373,11 +373,12 @@ DeepSeek ASR 的 API Key 与 AI 后处理使用的 DeepSeek 凭证分别配置�
 - 0.6B int8（约 806MB）：[sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-0.6B-int8-2026-03-25.zip)
 - 1.7B int8（约 2.0GB）：[sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-qwen3-asr-1.7B-int8-2026-08-04.zip)
 
-#### GigaAM（非流，俄语） {#gigaam}
+#### GigaAM（非流） {#gigaam}
 
 应用内下载见[在应用内下载](#download-in-app)，下面的 ZIP 直链用于手动导入。
 
 - GigaAM v3 Russian：[sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16.zip)
+- GigaAM v4 Russian & English（约 236MB）：[sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28.zip](https://github.com/BryceWG/BiBi-Keyboard/releases/download/models/sherpa-onnx-nemo-transducer-punct-giga-am-v4-ru-en-2026-11-28.zip)
 
 #### Parakeet（非流） {#parakeet}
 
